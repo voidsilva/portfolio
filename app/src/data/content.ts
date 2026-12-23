@@ -128,7 +128,7 @@ export const more: { name: string; note: string; tags: string[]; url: string; li
   },
   {
     name: 'Revisão Adversarial',
-    note: 'Skill para Claude Code em PT-BR: uma IA revisa o trabalho de outra, roda os testes e dá o veredito.',
+    note: 'Skill para Claude Code em português: uma IA revisa o trabalho de outra, roda os testes e dá o veredito.',
     tags: ['Claude Code', 'IA'],
     url: 'https://github.com/voidsilva/revisao-adversarial',
   },
