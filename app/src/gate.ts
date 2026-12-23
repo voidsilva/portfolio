@@ -1,19 +1,25 @@
 // O portão de enrolar. A chapa vem da foto do Paulo (public/portao.webp) e é
 // desenhada ripa por ripa, para enrolar no eixo, balançar e receber luz.
+/** Quantas ripas cabem num portão. */
+export const SLATS = 16;
 const PERIOD = 93 / 1402; // altura de uma ripa na textura
 const START = 28 / 1402;
 const RAIL = 16;
 
 export interface Face {
-  /** chapa sem letreiro, só no portão que ainda vai ser pintado */
-  blank?: HTMLCanvasElement;
+  /** o que estava pintado antes (só no portão da abertura) */
+  before?: HTMLCanvasElement;
+  /** o verso das ripas da abertura */
+  back?: HTMLCanvasElement;
   painted: HTMLCanvasElement;
 }
 export interface Pose {
   /** 0 = fechado, 1 = todo enrolado */
   lift: number;
-  /** 0 = chapa lisa, 1 = letreiro pintado (as ripas viram uma a uma) */
+  /** 0 = letreiro de antes, 1 = o novo (as ripas viram uma a uma) */
   paint?: number;
+  /** giro de cada ripa para o verso, de 0 a 1 */
+  flips?: Float32Array;
   /** força do balanço, em px */
   shake?: number;
   time?: number;
@@ -68,12 +74,13 @@ function sheet(w: number, h: number, dpr: number, paint: string, tex: HTMLImageE
   return c;
 }
 
-export function makeFace(w: number, h: number, dpr: number, paint: string, tex: HTMLImageElement, sign: string, blank = false): Face {
-  return { blank: blank ? sheet(w, h, dpr, paint, tex) : undefined, painted: sheet(w, h, dpr, paint, tex, sign) };
+export function makeFace(w: number, h: number, dpr: number, paint: string, tex: HTMLImageElement, sign: string, before?: [string, string]): Face {
+  const make = (s?: string) => (s === undefined ? undefined : sheet(w, h, dpr, paint, tex, s));
+  return { before: make(before?.[0]), back: make(before?.[1]), painted: make(sign)! };
 }
 
 export function drawGate(c: CanvasRenderingContext2D, face: Face, w: number, h: number, pose: Pose) {
-  const { lift, paint = 1, shake = 0, time = 0, light } = pose;
+  const { lift, paint = 1, shake = 0, time = 0, light, flips } = pose;
   if (lift >= 1) return;
   const d = face.painted.height / h;
   const up = lift * (h + RAIL);
@@ -91,8 +98,11 @@ export function drawGate(c: CanvasRenderingContext2D, face: Face, w: number, h: 
     const y1 = at(b - up + sway);
     if (y1 - y0 < 0.4) continue;
     const flip = clamp(paint * (count + 3) - i, 0, 1);
-    const src = flip > 0.5 || !face.blank ? face.painted : face.blank;
-    const thin = flip > 0 && flip < 1 ? Math.abs(Math.cos(flip * Math.PI)) : 1;
+    const own = flips?.[i] ?? 0;
+    const side = own > 0.5 && face.back ? face.back : face.before;
+    const src = flip > 0.5 || !side ? face.painted : side;
+    const edge = (v: number) => (v > 0 && v < 1 ? Math.abs(Math.cos(v * Math.PI)) : 1);
+    const thin = Math.min(edge(flip), edge(own));
     const mid = (y0 + y1) / 2;
     const hh = (y1 - y0) * thin;
     if (thin < 1) {

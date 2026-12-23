@@ -2,7 +2,6 @@ import Lenis from 'lenis';
 import './styles/site.css';
 import type { Project } from './data/content';
 import { createStreet } from './street';
-import { createShop } from './shop';
 
 const root = document.documentElement;
 const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector(s) as T | null;
@@ -16,8 +15,7 @@ const projects: Project[] = JSON.parse($('#data-projects')!.textContent!);
 const lenis = new Lenis({ duration: 1, smoothWheel: true });
 const tex = new Image();
 tex.src = '/portao.webp';
-const shop = createShop();
-const street = createStreet(projects.map((p) => p.sign), tex, shop.live);
+const street = createStreet(projects.map((p) => p.sign), ['Paulo Silva', 'SilvaDev'], tex);
 
 /* A cena começa quando a chapa e a letra do letreiro chegam. */
 const sign = document.fonts.load('800 100px "Barlow Condensed"', 'PONTO').catch(() => []);
@@ -111,7 +109,10 @@ if (fine) {
     b.addEventListener('pointerleave', () => ['--mx', '--my'].forEach((v) => b.style.removeProperty(v)));
   });
   // a luz que corre pela chapa acompanha o mouse; clicar no portão faz ele bater
-  addEventListener('pointermove', (e) => street.light(e.clientX, e.clientY), { passive: true });
+  addEventListener('pointermove', (e) => {
+    street.light(e.clientX, e.clientY);
+    if (scrollY < 40) street.touch(e.clientX, e.clientY);
+  }, { passive: true });
   root.addEventListener('pointerleave', street.dark);
   // a lupa: a tela do projeto amplia no ponto em que o mouse está
   $$('.shop__shot').forEach((pic) => {
@@ -143,34 +144,7 @@ if (fine) {
   });
 }
 
-$('.street__stage')!.addEventListener('click', (e) => !(e.target as Element).closest('a, button') && street.knock());
-
-/* ---------- Demonstração do Ponto Facial ---------- */
-const scan = $('.scan')!;
-let run = 0;
-async function read() {
-  const id = ++run;
-  const at = async (ms: number, f: () => void) => {
-    await wait(ms);
-    if (id === run) f();
-  };
-  scan.classList.remove('s0', 's1', 's2', 's3');
-  await at(60, () => scan.classList.add('s0'));
-  await at(500, () => scan.classList.add('s1'));
-  await at(800, () => scan.classList.add('s2'));
-  await at(1150, () => {
-    $('.scan__tag', scan)!.textContent = `Ponto batido às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
-    scan.classList.add('s3');
-  });
-}
-const first = $('.shop')!;
-let wasOpen = false;
-new MutationObserver(() => {
-  const now = first.classList.contains('is-open') && first.classList.contains('is-on');
-  if (now && !wasOpen) read();
-  wasOpen = now;
-}).observe(first, { attributes: true, attributeFilter: ['class'] });
-scan.addEventListener('click', read);
+$('.street__stage')!.addEventListener('click', (e) => !(e.target as Element).closest('a, button') && street.knock((e as MouseEvent).clientY));
 
 /* ---------- Trajetória: o marcador corre até o item ---------- */
 const trail = $('.trail')!;

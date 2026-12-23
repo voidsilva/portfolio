@@ -1,6 +1,6 @@
-// A rua: a loja de exemplo da abertura e depois um portão por projeto. Tudo é função da
+// A rua: o portão com o nome na abertura e depois um portão por projeto. Tudo é função da
 // rolagem (t), então voltar a página desfaz exatamente o que foi feito.
-import { drawGate, makeFace, type Face } from './gate';
+import { drawGate, makeFace, SLATS, type Face } from './gate';
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const span = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
@@ -12,18 +12,18 @@ const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document
 const $$ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => [...el.querySelectorAll(s)] as T[];
 
 /** Começo de cada projeto e fim da cena, em unidades de t. */
-const FIRST = 1.5;
+const FIRST = 1.15;
 const EACH = 2;
 const start = (i: number) => FIRST + i * EACH;
 
-export function createStreet(signs: { name: string; paint: string }[], tex: HTMLImageElement, onOpen: (on: boolean) => void) {
+export function createStreet(signs: { name: string; paint: string }[], front: [string, string], tex: HTMLImageElement) {
   const street = $('.street');
   const stage = $('.street__stage');
   const canvas = $<HTMLCanvasElement>('.street__gate');
   const c = canvas.getContext('2d')!;
   const spot = $('.hero__spot');
   const hero = $('.hero');
-  const demo = $('.demo');
+  const words = $('.hero__text');
   const shops = $$('.shop');
   const index = $('.index');
   const tabs = $$('.index button');
@@ -42,9 +42,7 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
   let win = { x: 0, y: 0, w: 0, h: 0, r: 0 };
   let m = 0;
   let R = 0;
-  let running = false;
-  let slid = 0;
-  let thudded = false;
+  let landed = false;
   let posed = '';
   let born = -1;
   let shake = 0;
@@ -69,16 +67,14 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
       const css = getComputedStyle(stage);
       m = parseFloat(css.getPropertyValue('--m'));
       R = parseFloat(css.getPropertyValue('--r'));
-      faces = signs.map((s, i) => makeFace(W - m * 2, H - m * 2, dpr, s.paint, tex, s.name, i === 0));
+      faces = signs.map((s, i) => makeFace(W - m * 2, H - m * 2, dpr, s.paint, tex, s.name, i === 0 ? front : undefined));
       lastFace = makeFace(W - m * 2, LH - m * 2, dpr, signs[0].paint, tex, '');
       light.x = light.tx = W * 0.8;
       light.y = light.ty = H * 0.25;
     }
     const s = spot.getBoundingClientRect();
     const b = stage.getBoundingClientRect();
-    // o texto da abertura pode estar deslocado pela rolagem: desconta
-    win = { x: s.left - b.left + slid, y: s.top - b.top, w: s.width, h: s.height, r: Math.min(44, s.width * 0.075) };
-    Object.assign(demo.style, { left: `${win.x}px`, top: `${win.y}px`, width: `${win.w}px`, height: `${win.h}px`, borderRadius: `${win.r}px` });
+    win = { x: s.left - b.left, y: s.top - b.top, w: s.width, h: s.height, r: R };
     top = street.offsetTop;
     unit = (street.offsetHeight - H) / END;
     about.style.top = `${LH - about.offsetHeight}px`;
@@ -104,21 +100,55 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
   }
   const full = (h = H): Box => ({ x: m, y: m, w: W - m * 2, h: h - m * 2, r: R });
 
+  /* As ripas da abertura viram sob o mouse e, de tempos em tempos, em onda. */
+  const flips = new Float32Array(SLATS);
+  const from = new Float64Array(SLATS);
+  const until = new Float64Array(SLATS);
+  let nextWave = Infinity;
+  let turning = false;
+  function wave(now: number, at = 0) {
+    for (let i = 0; i < SLATS; i++) {
+      from[i] = now + Math.abs(i - at) * 65;
+      until[i] = from[i] + 2400;
+    }
+    nextWave = now + 7500;
+  }
+  function turn(now: number, idle: boolean) {
+    if (idle && now > nextWave) wave(now);
+    turning = false;
+    for (let i = 0; i < SLATS; i++) {
+      const to = idle && now >= from[i] && now < until[i] ? 1 : 0;
+      const d = to - flips[i];
+      if (d) flips[i] = Math.abs(d) < 0.085 ? to : flips[i] + Math.sign(d) * 0.085;
+      if (flips[i] !== to || now < from[i]) turning = true;
+    }
+  }
+  function touch(x: number, y: number) {
+    const b = canvas.getBoundingClientRect();
+    const py = (y - b.top - win.y) / win.h;
+    if (py < 0 || py > 1 || x < win.x || x > win.x + win.w) return;
+    const at = Math.floor(py * (SLATS - 0.7));
+    const now = performance.now();
+    for (let i = Math.max(0, at - 1); i <= Math.min(SLATS - 1, at + 1); i++) {
+      if (until[i] < now) from[i] = now;
+      until[i] = Math.max(until[i], now + 1100);
+    }
+    nextWave = Math.max(nextWave, now + 5000);
+  }
+
   function drawHero(t: number, now: number) {
-    // abre sozinho na chegada; ao rolar, fecha, cresce e recebe o letreiro
-    const e = born < 0 ? 0 : clamp((now - born - 350) / 1500);
-    const shut = drop(span(t, 0.03, 0.42));
-    const grow = soft(span(t, 0.3, 0.95));
-    const lift = Math.min(soft(e), 1 - shut);
+    // o portão desce com o nome; ao rolar, cresce e troca de letreiro
+    const e = born < 0 ? 0 : clamp((now - born) / 1050);
+    const grow = soft(span(t, 0.03, 0.6));
     const to = full();
-    const b = { x: lerp(win.x, to.x, grow), y: lerp(win.y, to.y, grow), w: lerp(win.w, to.w, grow), h: lerp(win.h, to.h, grow), r: lerp(win.r, to.r, grow) };
-    hang(c, faces[0], b, { lift, paint: span(t, 0.92, 1.38), shake, time: now });
-    const open = lift > 0.6;
-    if (open !== running) onOpen((running = open));
-    demo.style.visibility = grow > 0 ? 'hidden' : 'visible';
-    const thud = t > 0.03 && shut > 0.99;
-    if (thud && !thudded) shake = 5;
-    thudded = thud;
+    const b = { x: lerp(win.x, to.x, grow), y: lerp(win.y, to.y, grow), w: lerp(win.w, to.w, grow), h: lerp(win.h, to.h, grow), r: R };
+    turn(now, t < 0.05 && e >= 1);
+    hang(c, faces[0], b, { lift: 1 - drop(e), paint: span(t, 0.5, 1.05), flips, shake, time: now });
+    if (e > 0.72 && !landed) {
+      landed = true;
+      shake = 6;
+      nextWave = now + 2600;
+    }
   }
 
   function frame(now: number, y: number, speed: number) {
@@ -130,7 +160,7 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
     if (shake < 0.05) shake = 0;
 
     const t = (y - top) / unit;
-    const alive = shake > 0 || Math.abs(light.tx - light.x) > 0.3 || Math.abs(light.tk - light.k) > 0.01 || (born > 0 && now - born < 2000);
+    const alive = shake > 0 || Math.abs(light.tx - light.x) > 0.3 || Math.abs(light.tk - light.k) > 0.01 || (born > 0 && now - born < 1400) || (t < 0.6 && (turning || now > nextWave));
     const key = y.toFixed(1);
     if (key === seen && !alive) return;
     seen = key;
@@ -145,8 +175,6 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
         drawHero(t, now);
         wasShut = true;
       } else {
-        if (running) onOpen((running = false));
-        demo.style.visibility = 'hidden';
         const n = clamp(i, 0, signs.length - 1);
         shop = n;
         const open = soft(span(local, 0, 0.8));
@@ -164,16 +192,16 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
           shops[n].style.setProperty('--o', open.toFixed(3));
           shops[n].style.setProperty('--s', shut.toFixed(3));
         }
+        if (n === 0) shops[0].style.setProperty('--v', span(local, 0.95, 1.55).toFixed(3));
         shops[n].classList.toggle('is-open', open > 0.45);
       }
       if (shop !== shownShop) {
         shownShop = shop;
         shops.forEach((s, k) => s.classList.toggle('is-on', k === shop));
       }
-      const away = soft(span(t, 0.02, 0.45));
-      hero.style.opacity = String(1 - away);
-      slid = away * 70;
-      hero.style.transform = `translate3d(${-slid.toFixed(1)}px,0,0)`;
+      const away = soft(span(t, 0.02, 0.32));
+      words.style.opacity = String(1 - away);
+      words.style.transform = `translate3d(0,${(away * 60).toFixed(1)}px,0)`;
       hero.style.visibility = away >= 1 ? 'hidden' : '';
       index.classList.toggle('is-on', t > FIRST - 0.3);
       tabs.forEach((b, k) => {
@@ -199,7 +227,11 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
     frame,
     stop,
     enter: () => (born = performance.now()),
-    knock: () => (shake = 6),
+    touch,
+    knock: (y?: number) => {
+      shake = 6;
+      if (y !== undefined) wave(performance.now(), clamp((y - win.y) / win.h) * SLATS);
+    },
     light: (x: number, y: number) => ((light.tx = x), (light.ty = y), (light.tk = 1)),
     dark: () => (light.tk = 0),
     contactAt: () => endTop + endRun,

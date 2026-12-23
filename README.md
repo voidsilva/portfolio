@@ -2,7 +2,7 @@
 
 Meu portfólio, publicado em **[silvadev.xyz](https://silvadev.xyz)**.
 
-A abertura traz um mini sistema de loja que funciona. Depois, cada projeto fica atrás de um portão pintado, que sobe conforme a página rola. No fim, o último portão fecha com o meu contato.
+A abertura é um portão com o meu nome, e as ripas viram com o mouse. Depois, cada projeto fica atrás de um portão pintado, que sobe conforme a página rola. No fim, o último portão fecha com o meu contato.
 
 ## Stack
 
@@ -21,7 +21,6 @@ npm run build    # gera index.html e assets/ na raiz, publicados pelo GitHub Pag
 ## Onde mexer
 
 - Textos, trajetória e projetos: `app/src/data/content.ts`
-- Mini sistema da abertura: `app/src/shop.ts`
 - Estilo: `app/src/styles/site.css`
 - Interações: `app/src/main.ts`
 - Portão (ripas, letreiro, balanço e luz): `app/src/gate.ts`

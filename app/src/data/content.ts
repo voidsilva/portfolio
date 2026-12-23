@@ -9,7 +9,6 @@ export const profile = {
 };
 
 export const hero = {
-  hello: 'Oi, eu sou o Paulo Silva.',
   title: 'Desenvolvedor full stack',
   text: 'Faço o sistema que a sua empresa abre todo dia para trabalhar.',
 };
