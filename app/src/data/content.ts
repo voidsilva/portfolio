@@ -41,21 +41,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'greensmanage',
-    name: 'GreensManage',
-    kicker: 'Gestão de banca por assinatura',
-    year: '2026',
-    summary:
-      'Cada pessoa cria a conta, registra as entradas e acompanha saldo, retorno e meta do mês.',
-    problem: 'Quem gerencia banca costuma controlar tudo em planilha, sem visão de ROI nem de meta.',
-    solution:
-      'Next.js 16 com Server Actions, Supabase Auth e Row Level Security para cada usuário ver só os próprios dados. Tem modo demo sem backend, tema claro e escuro e testes com Vitest.',
-    stack: ['Next.js', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Zod', 'Vitest'],
-    repo: 'https://github.com/voidsilva/greensmanage',
-    demo: { url: 'https://greensmanage.vercel.app', label: 'Ao vivo' },
-    image: { src: '/greensmanage.webp', alt: 'Painel do GreensManage com banca, ROI e evolução em 30 dias' },
-  },
-  {
     id: 'belaways',
     name: 'Belaways Intelligence',
     kicker: 'Sistema interno de uma empresa de cosméticos',
@@ -84,6 +69,21 @@ export const projects: Project[] = [
     repo: 'https://github.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial',
     demo: { url: 'https://curitiba-gestao.vercel.app', label: 'Sistema (requer login)' },
     image: { src: '/pontofacial.webp', alt: 'Visão geral do sistema de ponto facial da Curitiba Empreiteira' },
+  },
+  {
+    id: 'greensmanage',
+    name: 'GreensManage',
+    kicker: 'Gestão de banca por assinatura',
+    year: '2026',
+    summary:
+      'Cada pessoa cria a conta, registra as entradas e acompanha saldo, retorno e meta do mês.',
+    problem: 'Quem gerencia banca costuma controlar tudo em planilha, sem visão de ROI nem de meta.',
+    solution:
+      'Next.js 16 com Server Actions, Supabase Auth e Row Level Security para cada usuário ver só os próprios dados. Tem modo demo sem backend, tema claro e escuro e testes com Vitest.',
+    stack: ['Next.js', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Zod', 'Vitest'],
+    repo: 'https://github.com/voidsilva/greensmanage',
+    demo: { url: 'https://greensmanage.vercel.app', label: 'Ao vivo' },
+    image: { src: '/greensmanage.webp', alt: 'Painel do GreensManage com banca, ROI e evolução em 30 dias' },
   },
   {
     id: 'puxa',

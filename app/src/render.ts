@@ -32,10 +32,10 @@ export function renderApp() {
     <h2 class="sr" id="projetos-t">Projetos</h2>
     <div class="grid">${projects
       .map(
-        (p, i) => `<article class="card" data-in>
+        (p, i) => `<article class="card${i < 2 ? ' card--main' : ''}" data-in>
         <button class="card__open" type="button" data-open="${i}" aria-labelledby="p-${p.id}"></button>
         <div class="card__pic"><img src="${p.image.src}" alt="${esc(p.image.alt)}" width="1600" height="1000" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" /></div>
-        <div class="card__txt"><h3 id="p-${p.id}">${esc(p.name)}</h3><p>${esc(p.kicker)}</p><span class="card__go" aria-hidden="true">Ver projeto</span></div>
+        <div class="card__txt"><h3 id="p-${p.id}">${esc(p.name)}</h3><p>${esc(i < 2 ? p.summary : p.kicker)}</p><span class="card__go" aria-hidden="true">Ver projeto</span></div>
       </article>`,
       )
       .join('')}</div>
