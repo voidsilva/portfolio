@@ -8,49 +8,19 @@ export const profile = {
   email: 'prs341450@gmail.com',
 };
 
-export const hero = 'Desenvolvedor full stack. Faço sistemas para empresas que ainda dependem de planilha.';
-
-export const about =
-  'Gosto de tecnologia desde criança. Hoje, ainda no ensino médio, desenvolvo sistemas para empresas e cuido de cada um do banco de dados até a publicação.';
-
-export const journey: { when: string; title: string; text: string }[] = [
-  {
-    when: 'Aos 11 anos',
-    title: 'O primeiro computador',
-    text: 'Tive um notebook na mão pela primeira vez e quis entender o que tinha dentro. Passava as tardes vendo vídeos de hardware, peça por peça.',
-  },
-  {
-    when: 'Antes do ensino médio',
-    title: 'Curso de back-end',
-    text: 'Foram dois anos estudando banco de dados, regras de negócio e APIs. Terminei há pouco tempo e o certificado está em emissão.',
-  },
-  {
-    when: '1º ano',
-    title: 'Desenvolvimento de software na escola',
-    text: 'Entrei num ensino médio voltado para a área e publiquei meu primeiro projeto, que continua no GitHub.',
-  },
-  {
-    when: '2º ano',
-    title: 'Primeiro lugar na feira de tecnologia',
-    text: 'Venci com o Ponto Facial, o controle de presença que fiz para a Curitiba Empreiteira.',
-  },
-  {
-    when: 'Agora',
-    title: 'Rumo ao terceirão',
-    text: 'Vou terminar a escola e seguir para a graduação na área, sem parar de fazer sistemas.',
-  },
-];
-
-/** Ponto Facial, explicado de forma simples. */
-export const fair = {
-  title: 'O projeto que venceu a feira',
-  lead: 'O Ponto Facial registra a presença nas obras da Curitiba Empreiteira. Ninguém assina folha: a pessoa olha para a câmera e o ponto está batido.',
-  steps: [
-    ['A câmera encontra o rosto', 'Ela lê até cinco pessoas de uma vez, então a equipe não precisa fazer fila.'],
-    ['O sistema reconhece quem é', 'O rosto é comparado com o cadastro dos funcionários.'],
-    ['O ponto fica registrado', 'A pessoa recebe a confirmação por e-mail e o RH acompanha tudo em relatórios.'],
-  ],
+export const hero = {
+  title: 'Eu tiro empresas da planilha.',
+  text: 'Sou o Paulo Silva, desenvolvedor full stack. Faço o sistema que a equipe abre todo dia para trabalhar.',
 };
+
+/** Trajetória curta, no fim da página. */
+export const journey: { when: string; title: string; text: string }[] = [
+  { when: 'Aos 11 anos', title: 'Primeiro notebook', text: 'Passava as tardes vendo vídeos de hardware.' },
+  { when: 'Antes do ensino médio', title: 'Curso de back-end', text: 'Dois anos de estudo. O certificado está em emissão.' },
+  { when: '1º ano', title: 'Software na escola', text: 'Ensino médio voltado para a área e primeiro projeto publicado.' },
+  { when: '2º ano', title: 'Campeão da feira', text: 'Primeiro lugar em tecnologia com o Ponto Facial.' },
+  { when: 'Agora', title: 'Rumo ao terceirão', text: 'Depois, graduação na área.' },
+];
 
 export interface Project {
   id: string;
@@ -73,7 +43,7 @@ export const projects: Project[] = [
     kicker: 'Reconhecimento facial para obras',
     year: '2026',
     summary:
-      'Controle de presença das obras da Curitiba Empreiteira. O ponto é batido pelo rosto, com relatórios, auditoria e confirmação por e-mail.',
+      'A pessoa olha para a câmera e o ponto está batido. Reconhece até cinco rostos de uma vez e confirma por e-mail. Foi o projeto que venceu a feira de tecnologia.',
     problem: 'Saber quem chegou em cada obra, todos os dias, sem folha de papel e sem depender de geolocalização.',
     solution:
       'O reconhecimento roda com InsightFace/ArcFace num container separado e identifica até cinco rostos por leitura. São cinco perfis de acesso, do funcionário ao administrador, e os relatórios saem em PDF, XLSX e CSV.',
@@ -174,18 +144,18 @@ export const more: { name: string; note: string; tags: string[]; url: string; li
   },
 ];
 
-/** Como eu trabalho. */
-export const principles: { title: string; text: string }[] = [
-  { title: 'Segurança', text: 'Valido toda entrada e limito no próprio banco o que cada usuário pode ver.' },
-  { title: 'Testes', text: 'As partes críticas têm teste automático antes de ir para o ar.' },
-  { title: 'Publicação', text: 'Entrego o sistema funcionando num endereço que a equipe consegue abrir.' },
+/** Como eu trabalho: cada item tem uma pequena demonstração. */
+export const principles: { id: 'lock' | 'test' | 'ship'; title: string; text: string }[] = [
+  { id: 'lock', title: 'Protejo os dados', text: 'Cada pessoa só enxerga o que o perfil dela permite, e a regra fica no próprio banco.' },
+  { id: 'test', title: 'Testo antes', text: 'As partes críticas passam por testes automáticos antes de ir para o ar.' },
+  { id: 'ship', title: 'Entrego no ar', text: 'O sistema chega pronto, num endereço que a equipe consegue abrir.' },
 ];
 
 export const tools =
-  'TypeScript, React e Next.js nas telas. Node.js, Express e FastAPI no servidor. PostgreSQL e Supabase nos dados. Docker e Vercel para publicar.';
+  'Trabalho com TypeScript, React e Next.js nas telas, Node.js, Express e FastAPI no servidor, PostgreSQL e Supabase nos dados, Docker e Vercel para publicar.';
 
 export const MENU = [
-  { id: 'historia', label: 'História' },
   { id: 'projetos', label: 'Projetos' },
+  { id: 'sobre', label: 'Sobre' },
   { id: 'contato', label: 'Contato' },
 ];

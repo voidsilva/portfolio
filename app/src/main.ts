@@ -1,6 +1,7 @@
 import Lenis from 'lenis';
 import './styles/site.css';
 import type { Project } from './data/content';
+import { createTrace } from './trace';
 
 const root = document.documentElement;
 const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector(s) as T | null;
@@ -14,24 +15,21 @@ Promise.race([Promise.all([cut.decode().catch(() => {}), document.fonts.ready]),
 
 /* ---------- Rolagem ---------- */
 const lenis = new Lenis({ duration: 0.9, smoothWheel: true });
+const heroEl = $('.hero')!;
+const trace = createTrace();
 let dirty = true;
 lenis.on('scroll', () => (dirty = true));
-addEventListener('resize', () => (dirty = true));
-new ResizeObserver(() => (dirty = true)).observe(document.body);
+let sizing = 0;
+const resized = () => {
+  clearTimeout(sizing);
+  sizing = window.setTimeout(() => ((dirty = true), trace.measure()), 120);
+};
+addEventListener('resize', resized);
+new ResizeObserver(resized).observe(document.body);
 
-const line = $('.tl__line i')!;
-const tl = $('.tl')!;
-const items = $$('.tl__item');
-const heroEl = $('.hero')!;
 function onScroll() {
-  const vh = innerHeight;
-  // ele desce um pouco atrás da borda do painel conforme a página sobe
-  if (scrollY < heroEl.offsetHeight) cut.style.setProperty('--py', `${(scrollY * 0.12).toFixed(1)}px`);
-  const r = tl.getBoundingClientRect();
-  if (r.top < vh && r.bottom > 0) {
-    line.style.transform = `scaleY(${Math.min(1, Math.max(0, (vh * 0.68 - r.top) / r.height))})`;
-  }
-  items.forEach((it) => it.classList.toggle('is-on', it.getBoundingClientRect().top < vh * 0.66));
+  // ele se abaixa atrás da tela conforme a página sobe
+  if (scrollY < heroEl.offsetHeight) cut.style.setProperty('--py', `${(scrollY * 0.45).toFixed(1)}px`);
 }
 
 let px = 0;
@@ -44,9 +42,10 @@ function frame(t: number) {
     dirty = false;
     onScroll();
   }
+  trace.frame(t);
   if (Math.abs(tx - px) > 0.05) {
     px += (tx - px) * 0.07;
-    cut.style.setProperty('--px', `${px.toFixed(2)}px`);
+    heroEl.style.setProperty('--px', `${px.toFixed(2)}px`);
   }
   if (pv.on) {
     pv.x += (pv.tx - pv.x) * 0.16;
@@ -82,6 +81,25 @@ $$('[data-in]').forEach((el) => io.observe(el));
 if (fine) {
   heroEl.addEventListener('pointermove', (e) => (tx = (e.clientX / innerWidth - 0.5) * -26));
   heroEl.addEventListener('pointerleave', () => (tx = 0));
+  // a lupa: a tela do projeto amplia no ponto em que o mouse está
+  $$('.case__pic').forEach((pic) => {
+    const im = $('img', pic)!;
+    pic.addEventListener('pointermove', (e) => {
+      const r = pic.getBoundingClientRect();
+      im.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+    });
+  });
+  // o preenchimento entra pelo lado de onde o mouse veio
+  $$('.btn, .row').forEach((b) => {
+    const from = (e: PointerEvent) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--fx', `${e.clientX - r.left}px`);
+      b.style.setProperty('--fy', e.clientY < r.top + r.height / 2 ? 'top' : 'bottom');
+      b.style.setProperty('--fyp', `${e.clientY - r.top}px`);
+    };
+    b.addEventListener('pointerenter', from);
+    b.addEventListener('pointerleave', from);
+  });
   const img = $<HTMLImageElement>('img', preview)!;
   $$('.row').forEach((row) => {
     const place = (e: PointerEvent) => {
@@ -104,10 +122,30 @@ if (fine) {
   });
 }
 
+/* ---------- As telas do topo se revezam ---------- */
+const screen = $('.hero__screen')!;
+const shots = $$<HTMLImageElement>('img', screen);
+const caps = $$('.hero__cap span');
+let shot = 0;
+setInterval(() => {
+  if (document.hidden || scrollY > innerHeight || !root.classList.contains('go')) return;
+  const next = (shot + 1) % shots.length;
+  if (!shots[next].complete || !shots[next].naturalWidth) return;
+  shots.forEach((im, i) => {
+    im.classList.toggle('was-on', i === shot);
+    im.classList.toggle('is-on', i === next);
+  });
+  caps.forEach((c, i) => {
+    c.classList.toggle('was-on', i === shot);
+    c.classList.toggle('is-on', i === next);
+  });
+  shot = next;
+  screen.dataset.open = shots[next].dataset.k;
+}, 3600);
+shots.forEach((im) => (im.loading = 'eager'));
+
 /* ---------- Demonstração do Ponto Facial ---------- */
 const scan = $('.scan')!;
-const steps = $$('.steps li');
-const now = (i: number) => steps.forEach((s, k) => s.classList.toggle('is-now', k === i));
 let run = 0;
 async function read() {
   const id = ++run;
@@ -116,25 +154,20 @@ async function read() {
     if (id === run) f();
   };
   scan.classList.remove('s1', 's2', 's3');
-  now(-1);
-  await at(250, () => (scan.classList.add('s1'), now(0)));
-  await at(1000, () => (scan.classList.add('s2'), now(1)));
-  await at(1250, () => {
-    const h = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-    $('.scan__tag span', scan)!.textContent = `Presença registrada às ${h}`;
+  await at(500, () => scan.classList.add('s1'));
+  await at(800, () => scan.classList.add('s2'));
+  await at(1150, () => {
+    $('.scan__tag', scan)!.textContent = `Ponto batido às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
     scan.classList.add('s3');
-    now(2);
   });
 }
-new IntersectionObserver(
-  (es, o) => {
-    if (!es[0].isIntersecting) return;
-    o.disconnect();
-    read();
-  },
-  { threshold: 0.55 },
-).observe($('.scan__pic')!);
-$('[data-scan]')!.addEventListener('click', read);
+new IntersectionObserver((es) => es[es.length - 1].isIntersecting && read(), { threshold: 0.8 }).observe(scan);
+scan.addEventListener('click', read);
+
+/* ---------- Trajetória: o marcador corre até o item ---------- */
+const trail = $('.trail')!;
+$$('.trail__item').forEach((it, i) => it.addEventListener('pointerenter', () => trail.style.setProperty('--at', String(i))));
+trail.addEventListener('pointerleave', () => trail.style.removeProperty('--at'));
 
 /* ---------- Copiar e-mail ---------- */
 $$('[data-copy]').forEach((b) =>

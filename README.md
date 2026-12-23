@@ -2,7 +2,7 @@
 
 Meu portfólio, publicado em **[silvadev.xyz](https://silvadev.xyz)**.
 
-Quem eu sou, o que já construí e como falar comigo. Uma família de letra (Archivo) e três cores: papel, petróleo e amarelo. A foto recortada sai de trás do painel, e a seção do Ponto Facial mostra a leitura do rosto acontecendo.
+Os projetos vêm primeiro. No meio da página, a linha que ficou na margem registrando a rolagem de quem visita vira um painel com os dados daquela visita (nada sai do navegador). A trajetória é uma faixa curta perto do fim.
 
 ## Stack
 
@@ -24,3 +24,5 @@ npm run build    # gera index.html e assets/ na raiz, publicados pelo GitHub Pag
 - Fotos: `public/paulo-recorte.webp` (fundo transparente) e `public/paulo-retrato.webp` (demonstração do Ponto Facial)
 - Estilo: `app/src/styles/site.css`
 - Interações: `app/src/main.ts`
+- Linha da margem e painel da visita: `app/src/trace.ts`
+- Cores: variáveis no começo de `app/src/styles/site.css`
