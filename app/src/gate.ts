@@ -5,7 +5,8 @@ const START = 28 / 1402;
 const RAIL = 16;
 
 export interface Face {
-  blank: HTMLCanvasElement;
+  /** chapa sem letreiro, só no portão que ainda vai ser pintado */
+  blank?: HTMLCanvasElement;
   painted: HTMLCanvasElement;
 }
 export interface Pose {
@@ -67,14 +68,14 @@ function sheet(w: number, h: number, dpr: number, paint: string, tex: HTMLImageE
   return c;
 }
 
-export function makeFace(w: number, h: number, dpr: number, paint: string, tex: HTMLImageElement, sign: string): Face {
-  return { blank: sheet(w, h, dpr, paint, tex), painted: sheet(w, h, dpr, paint, tex, sign) };
+export function makeFace(w: number, h: number, dpr: number, paint: string, tex: HTMLImageElement, sign: string, blank = false): Face {
+  return { blank: blank ? sheet(w, h, dpr, paint, tex) : undefined, painted: sheet(w, h, dpr, paint, tex, sign) };
 }
 
 export function drawGate(c: CanvasRenderingContext2D, face: Face, w: number, h: number, pose: Pose) {
   const { lift, paint = 1, shake = 0, time = 0, light } = pose;
   if (lift >= 1) return;
-  const d = face.blank.height / h;
+  const d = face.painted.height / h;
   const up = lift * (h + RAIL);
   const roll = Math.max(1, clamp(lift * 7) * Math.min(90, h * 0.1));
   // perto do topo a ripa gira em volta do eixo: fica mais baixa e mais escura
@@ -90,7 +91,7 @@ export function drawGate(c: CanvasRenderingContext2D, face: Face, w: number, h: 
     const y1 = at(b - up + sway);
     if (y1 - y0 < 0.4) continue;
     const flip = clamp(paint * (count + 3) - i, 0, 1);
-    const src = flip > 0.5 ? face.painted : face.blank;
+    const src = flip > 0.5 || !face.blank ? face.painted : face.blank;
     const thin = flip > 0 && flip < 1 ? Math.abs(Math.cos(flip * Math.PI)) : 1;
     const mid = (y0 + y1) / 2;
     const hh = (y1 - y0) * thin;
@@ -127,7 +128,9 @@ export function drawGate(c: CanvasRenderingContext2D, face: Face, w: number, h: 
     c.fillStyle = 'rgba(255,255,255,.35)';
     c.fillRect(0, foot, w, 1.5);
     c.fillStyle = '#c9d4dc';
-    c.fillRect(w / 2 - 44, foot + (end - foot) * 0.3, 88, (end - foot) * 0.35);
+    c.beginPath();
+    c.roundRect(w / 2 - 44, foot + (end - foot) * 0.28, 88, (end - foot) * 0.4, 4);
+    c.fill();
     const g = c.createLinearGradient(0, end, 0, end + 70);
     g.addColorStop(0, 'rgba(4,10,16,.6)');
     g.addColorStop(1, 'rgba(4,10,16,0)');

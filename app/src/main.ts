@@ -2,6 +2,7 @@ import Lenis from 'lenis';
 import './styles/site.css';
 import type { Project } from './data/content';
 import { createStreet } from './street';
+import { createShop } from './shop';
 
 const root = document.documentElement;
 const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector(s) as T | null;
@@ -13,22 +14,18 @@ const projects: Project[] = JSON.parse($('#data-projects')!.textContent!);
 
 /* ---------- Rolagem ---------- */
 const lenis = new Lenis({ duration: 1, smoothWheel: true });
-const load = async (im: HTMLImageElement) => {
-  await im.decode().catch(() => {});
-  return im;
-};
-const man = $<HTMLImageElement>('.hero__man')!;
 const tex = new Image();
 tex.src = '/portao.webp';
-const street = createStreet(projects.map((p) => p.sign), tex, man);
+const shop = createShop();
+const street = createStreet(projects.map((p) => p.sign), tex, shop.live);
 
-/* A cena começa quando a foto, a chapa e a letra do letreiro chegam. */
+/* A cena começa quando a chapa e a letra do letreiro chegam. */
 const sign = document.fonts.load('800 100px "Barlow Condensed"', 'PONTO').catch(() => []);
-Promise.all([load(man), load(tex), Promise.race([sign, wait(2500)])]).then(() => {
-  if (!man.naturalWidth || !tex.naturalWidth) return root.classList.add('go'); // sem imagem: fica o HTML simples
+Promise.all([tex.decode().catch(() => {}), Promise.race([sign, wait(2500)])]).then(() => {
+  root.classList.add('go');
+  if (!tex.naturalWidth) return; // sem a chapa, a abertura fica aberta e o resto rola normal
   root.classList.add('ready');
   street.measure();
-  root.classList.add('go');
   street.enter();
   if (location.hash.length > 1) go(location.hash.slice(1), true);
 });
@@ -90,6 +87,29 @@ $$('[data-in]').forEach((el) => io.observe(el));
 /* ---------- Mouse ---------- */
 if (fine) {
   root.classList.add('fine');
+  // o realce do menu desliza de um link para o outro
+  const nav = $('.nav')!;
+  const on = $('.nav__on', nav)!;
+  $$('a', nav).forEach((a) =>
+    a.addEventListener('pointerenter', () => {
+      const fresh = !nav.classList.contains('is-on');
+      if (fresh) on.style.transition = 'opacity .2s';
+      on.style.transform = `translateX(${a.offsetLeft}px)`;
+      on.style.width = `${a.offsetWidth}px`;
+      if (fresh) requestAnimationFrame(() => requestAnimationFrame(() => (on.style.transition = '')));
+      nav.classList.add('is-on');
+    }),
+  );
+  nav.addEventListener('pointerleave', () => nav.classList.remove('is-on'));
+  // botões são puxados de leve pelo mouse
+  $$('.btn').forEach((b) => {
+    b.addEventListener('pointermove', (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--mx', `${((e.clientX - r.left - r.width / 2) * 0.12).toFixed(1)}px`);
+      b.style.setProperty('--my', `${((e.clientY - r.top - r.height / 2) * 0.18).toFixed(1)}px`);
+    });
+    b.addEventListener('pointerleave', () => ['--mx', '--my'].forEach((v) => b.style.removeProperty(v)));
+  });
   // a luz que corre pela chapa acompanha o mouse; clicar no portão faz ele bater
   addEventListener('pointermove', (e) => street.light(e.clientX, e.clientY), { passive: true });
   root.addEventListener('pointerleave', street.dark);
@@ -134,7 +154,8 @@ async function read() {
     await wait(ms);
     if (id === run) f();
   };
-  scan.classList.remove('s1', 's2', 's3');
+  scan.classList.remove('s0', 's1', 's2', 's3');
+  await at(60, () => scan.classList.add('s0'));
   await at(500, () => scan.classList.add('s1'));
   await at(800, () => scan.classList.add('s2'));
   await at(1150, () => {

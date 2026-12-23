@@ -1,4 +1,4 @@
-// A rua: o Paulo na frente do portão, e um portão por projeto. Tudo é função da
+// A rua: a loja de exemplo da abertura e depois um portão por projeto. Tudo é função da
 // rolagem (t), então voltar a página desfaz exatamente o que foi feito.
 import { drawGate, makeFace, type Face } from './gate';
 
@@ -6,22 +6,24 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const span = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const soft = (t: number) => t * t * (3 - 2 * t);
-const outQ = (t: number) => 1 - Math.pow(1 - t, 4);
+/** Cai, encosta e quica de leve. */
+const drop = (t: number) => (t < 0.72 ? Math.pow(t / 0.72, 2) : 1 - Math.sin(((t - 0.72) / 0.28) * Math.PI) * 0.045);
 const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector(s) as T;
 const $$ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => [...el.querySelectorAll(s)] as T[];
 
 /** Começo de cada projeto e fim da cena, em unidades de t. */
-const FIRST = 1.75;
+const FIRST = 1.5;
 const EACH = 2;
 const start = (i: number) => FIRST + i * EACH;
 
-export function createStreet(signs: { name: string; paint: string }[], tex: HTMLImageElement, man: HTMLImageElement) {
+export function createStreet(signs: { name: string; paint: string }[], tex: HTMLImageElement, onOpen: (on: boolean) => void) {
   const street = $('.street');
   const stage = $('.street__stage');
   const canvas = $<HTMLCanvasElement>('.street__gate');
   const c = canvas.getContext('2d')!;
   const spot = $('.hero__spot');
   const hero = $('.hero');
+  const demo = $('.demo');
   const shops = $$('.shop');
   const index = $('.index');
   const tabs = $$('.index button');
@@ -36,7 +38,14 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
   let W = 0, H = 0, LH = 0, dpr = 1, unit = 1, top = 0, endTop = 0, endRun = 1;
   let faces: Face[] = [];
   let lastFace: Face;
-  let disc = { x: 0, y: 0, r: 0 };
+  /** janela da abertura e moldura final (os portões têm canto arredondado) */
+  let win = { x: 0, y: 0, w: 0, h: 0, r: 0 };
+  let m = 0;
+  let R = 0;
+  let running = false;
+  let slid = 0;
+  let thudded = false;
+  let posed = '';
   let born = -1;
   let shake = 0;
   let seen = '';
@@ -57,14 +66,19 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
         cv.width = Math.round(W * dpr);
         cv.height = Math.round((cv === last ? LH : H) * dpr);
       }
-      faces = signs.map((s) => makeFace(W, H, dpr, s.paint, tex, s.name));
-      lastFace = makeFace(W, LH, dpr, signs[0].paint, tex, '');
+      const css = getComputedStyle(stage);
+      m = parseFloat(css.getPropertyValue('--m'));
+      R = parseFloat(css.getPropertyValue('--r'));
+      faces = signs.map((s, i) => makeFace(W - m * 2, H - m * 2, dpr, s.paint, tex, s.name, i === 0));
+      lastFace = makeFace(W - m * 2, LH - m * 2, dpr, signs[0].paint, tex, '');
       light.x = light.tx = W * 0.8;
       light.y = light.ty = H * 0.25;
     }
     const s = spot.getBoundingClientRect();
     const b = stage.getBoundingClientRect();
-    disc = { x: s.left - b.left + s.width / 2, y: s.top - b.top + s.height / 2, r: s.width / 2 };
+    // o texto da abertura pode estar deslocado pela rolagem: desconta
+    win = { x: s.left - b.left + slid, y: s.top - b.top, w: s.width, h: s.height, r: Math.min(44, s.width * 0.075) };
+    Object.assign(demo.style, { left: `${win.x}px`, top: `${win.y}px`, width: `${win.w}px`, height: `${win.h}px`, borderRadius: `${win.r}px` });
     top = street.offsetTop;
     unit = (street.offsetHeight - H) / END;
     about.style.top = `${LH - about.offsetHeight}px`;
@@ -76,43 +90,35 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
   /** Posição da página em que o projeto i está aberto. */
   const stop = (i: number) => top + (start(i) + 1) * unit;
 
-  function drawHero(t: number, now: number) {
-    const e = born < 0 ? 0 : clamp((now - born) / 1500);
-    const grow = soft(span(t, 0.08, 0.95));
-    const far = Math.hypot(W, H) * 0.62;
-    const r = lerp(disc.r * outQ(clamp(e * 1.6)), far, grow);
-    const x = lerp(disc.x, W / 2, grow);
-    const y = lerp(disc.y, H / 2, grow);
-    c.save();
-    if (grow < 1) {
-      c.beginPath();
-      c.arc(x, y, Math.max(0, r), 0, Math.PI * 2);
-      c.clip();
-    }
-    drawGate(c, faces[0], W, H, { lift: 0, paint: span(t, 1.12, 1.6), shake, time: now, light });
-    c.restore();
+  type Box = typeof win;
+  /** Desenha um portão dentro de uma moldura de cantos arredondados. */
+  function hang(k: CanvasRenderingContext2D, face: Face, b: Box, pose: Parameters<typeof drawGate>[4]) {
+    if (pose.lift >= 1) return;
+    k.save();
+    k.beginPath();
+    k.roundRect(b.x, b.y, b.w, b.h, b.r);
+    k.clip();
+    k.translate(b.x, b.y);
+    drawGate(k, face, b.w, b.h, { ...pose, light: { x: light.x - b.x, y: light.y - b.y, k: light.k } });
+    k.restore();
+  }
+  const full = (h = H): Box => ({ x: m, y: m, w: W - m * 2, h: h - m * 2, r: R });
 
-    // ele: a cabeça sai do círculo, o corpo é cortado pela curva de baixo
-    const sink = soft(span(t, 1, 1.5));
-    if (sink >= 1 || e <= 0) return;
-    const tall = disc.r * 2 * lerp(1.21, 1.32, grow);
-    const wide = (tall * man.naturalWidth) / man.naturalHeight;
-    const low = Math.max(lerp(disc.y + disc.r, H, grow), Math.min(y + r, H));
-    const rise = (1 - outQ(clamp((e - 0.12) / 0.88))) * tall * 1.05;
-    c.save();
-    c.beginPath();
-    c.moveTo(-10, -10);
-    c.lineTo(W + 10, -10);
-    c.lineTo(W + 10, y);
-    c.lineTo(x + r, y);
-    c.arc(x, y, Math.max(0, r), 0, Math.PI);
-    c.lineTo(-10, y);
-    c.closePath();
-    c.clip();
-    const lean = ((light.x - W / 2) / W) * -14 * (1 - grow);
-    c.imageSmoothingQuality = 'high';
-    c.drawImage(man, x - wide / 2 + lean, low - tall + rise + sink * tall * 1.1, wide, tall);
-    c.restore();
+  function drawHero(t: number, now: number) {
+    // abre sozinho na chegada; ao rolar, fecha, cresce e recebe o letreiro
+    const e = born < 0 ? 0 : clamp((now - born - 350) / 1500);
+    const shut = drop(span(t, 0.03, 0.42));
+    const grow = soft(span(t, 0.3, 0.95));
+    const lift = Math.min(soft(e), 1 - shut);
+    const to = full();
+    const b = { x: lerp(win.x, to.x, grow), y: lerp(win.y, to.y, grow), w: lerp(win.w, to.w, grow), h: lerp(win.h, to.h, grow), r: lerp(win.r, to.r, grow) };
+    hang(c, faces[0], b, { lift, paint: span(t, 0.92, 1.38), shake, time: now });
+    const open = lift > 0.6;
+    if (open !== running) onOpen((running = open));
+    demo.style.visibility = grow > 0 ? 'hidden' : 'visible';
+    const thud = t > 0.03 && shut > 0.99;
+    if (thud && !thudded) shake = 5;
+    thudded = thud;
   }
 
   function frame(now: number, y: number, speed: number) {
@@ -124,7 +130,7 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
     if (shake < 0.05) shake = 0;
 
     const t = (y - top) / unit;
-    const alive = shake > 0 || Math.abs(light.tx - light.x) > 0.3 || Math.abs(light.tk - light.k) > 0.01 || (born > 0 && now - born < 1700);
+    const alive = shake > 0 || Math.abs(light.tx - light.x) > 0.3 || Math.abs(light.tk - light.k) > 0.01 || (born > 0 && now - born < 2000);
     const key = y.toFixed(1);
     if (key === seen && !alive) return;
     seen = key;
@@ -139,16 +145,25 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
         drawHero(t, now);
         wasShut = true;
       } else {
+        if (running) onOpen((running = false));
+        demo.style.visibility = 'hidden';
         const n = clamp(i, 0, signs.length - 1);
         shop = n;
         const open = soft(span(local, 0, 0.8));
-        const shut = n < signs.length - 1 ? Math.pow(span(local, 1.4, 1.88), 1.7) : 0;
-        if (shut > 0) drawGate(c, faces[n + 1], W, H, { lift: 1 - shut, shake: Math.max(shake, shut < 1 ? 0.6 : 0), time: now, light });
-        else drawGate(c, faces[n], W, H, { lift: open, shake, time: now, light });
+        const shut = n < signs.length - 1 ? drop(span(local, 1.36, 1.9)) : 0;
+        if (shut > 0) hang(c, faces[n + 1], full(), { lift: 1 - shut, shake: Math.max(shake, shut < 1 ? 0.6 : 0), time: now });
+        else hang(c, faces[n], full(), { lift: open, shake, time: now });
         // a pancada quando a soleira encosta no chão
-        if (shut >= 1 && !wasShut) shake = 5;
-        wasShut = shut >= 1 || open <= 0;
-        shops[n].style.setProperty('--o', open.toFixed(3));
+        const down = local > 1.75 || open <= 0;
+        if (down && !wasShut) shake = 5;
+        wasShut = down;
+        // com a loja aberta e parada nada muda: não mexe no estilo à toa
+        const pose = `${open.toFixed(3)} ${shut.toFixed(3)}`;
+        if (pose !== posed || n !== shownShop) {
+          posed = pose;
+          shops[n].style.setProperty('--o', open.toFixed(3));
+          shops[n].style.setProperty('--s', shut.toFixed(3));
+        }
         shops[n].classList.toggle('is-open', open > 0.45);
       }
       if (shop !== shownShop) {
@@ -157,7 +172,8 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
       }
       const away = soft(span(t, 0.02, 0.45));
       hero.style.opacity = String(1 - away);
-      hero.style.transform = `translate3d(${(-away * 70).toFixed(1)}px,0,0)`;
+      slid = away * 70;
+      hero.style.transform = `translate3d(${-slid.toFixed(1)}px,0,0)`;
       hero.style.visibility = away >= 1 ? 'hidden' : '';
       index.classList.toggle('is-on', t > FIRST - 0.3);
       tabs.forEach((b, k) => {
@@ -167,11 +183,11 @@ export function createStreet(signs: { name: string; paint: string }[], tex: HTML
     }
     if (y > endTop - LH) {
       const p = clamp((y - endTop) / endRun);
-      const shut = Math.pow(span(p, 0.04, 0.8), 1.25);
+      const shut = drop(span(p, 0.04, 0.85));
       lc.setTransform(dpr, 0, 0, dpr, 0, 0);
       lc.clearRect(0, 0, W, LH);
-      drawGate(lc, lastFace, W, LH, { lift: 1 - shut, shake: Math.max(shake, shut > 0 && shut < 1 ? 0.6 : 0), time: now, light });
-      const done = shut >= 0.97;
+      hang(lc, lastFace, full(LH), { lift: 1 - shut, shake: Math.max(shake, shut > 0 && shut < 1 ? 0.6 : 0), time: now });
+      const done = p >= 0.63;
       if (done && !contact.classList.contains('is-shut')) shake = 5;
       contact.classList.toggle('is-shut', done);
       contact.classList.toggle('is-coming', shut > 0.04);
