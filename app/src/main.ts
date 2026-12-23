@@ -42,6 +42,7 @@ function boot() {
   const min = repeat ? 500 : 1700;
   let loaded = false;
   Promise.all([document.fonts.ready, new Promise((r) => (document.readyState === 'complete' ? r(0) : addEventListener('load', r, { once: true })))]).then(() => (loaded = true));
+  setTimeout(() => (loaded = true), 4000); // fonte ou imagem lenta nunca prende a entrada
   const step = () => {
     const k = clamp((performance.now() - t0) / min);
     const p = loaded ? k : Math.min(k, 0.9);
@@ -116,6 +117,7 @@ $$('[data-reveal], [data-split]').forEach((el) => io.observe(el));
 const head = $('.head')!;
 const pill = $('.nav__pill')!;
 const navLinks = $$<HTMLAnchorElement>('.nav a');
+const tabs = $$('.tabbar a');
 let lastY = 0;
 lenis.on('scroll', ({ scroll, direction }: { scroll: number; direction: number }) => {
   head.classList.toggle('is-solid', scroll > 40);
@@ -140,6 +142,7 @@ const secIO = new IntersectionObserver(
       const id = e.target.id;
       active = navLinks.find((a) => a.dataset.go === id);
       navLinks.forEach((a) => a.classList.toggle('is-on', a === active));
+      tabs.forEach((a) => a.classList.toggle('is-on', a.dataset.go === id));
       placePill(active);
     }),
   { rootMargin: '-45% 0px -50% 0px' },
@@ -157,8 +160,13 @@ const rail = $('.tl__rail i');
 const tl = $('.tl');
 const tlItems = $$('.tl__item');
 const parallax = $$<HTMLImageElement>('[data-parallax]');
+let seen = '';
 ticks.push(() => {
   const vh = innerHeight;
+  // Parado, não mede nem pinta nada
+  const key = `${scrollY}|${vh}|${innerWidth}|${document.body.offsetHeight}`;
+  if (key === seen) return;
+  seen = key;
   const max = document.documentElement.scrollHeight - vh;
   bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
 
@@ -343,6 +351,8 @@ const drawer = $('.drawer')!;
 const body = $('.drawer__body', drawer)!;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 let lastFocus: HTMLElement | null = null;
+let hideT = 0;
+const behind = $$('main, .head, .tabbar');
 function open(i: number) {
   const p = projects[i];
   if (!p) return;
@@ -359,6 +369,8 @@ function open(i: number) {
     `<div class="dw__links">${p.demo ? `<a class="btn btn--solid" href="${p.demo.url}" target="_blank" rel="noopener noreferrer">${esc(p.demo.label)}</a>` : ''}${p.repo ? `<a class="btn btn--ghost" href="${p.repo}" target="_blank" rel="noopener noreferrer">Ver o código</a>` : ''}</div>`,
   ];
   body.innerHTML = parts.map((h, k) => h.replace(/^<(\w+)/, `<$1 style="--d:${k}"`)).join('');
+  clearTimeout(hideT);
+  behind.forEach((el) => (el.inert = true));
   drawer.hidden = false;
   document.body.classList.add('lock');
   lenis.stop();
@@ -369,8 +381,9 @@ function close() {
   if (drawer.hidden) return;
   drawer.classList.remove('is-open');
   document.body.classList.remove('lock');
+  behind.forEach((el) => (el.inert = false));
   lenis.start();
-  setTimeout(() => (drawer.hidden = true), 750);
+  hideT = window.setTimeout(() => (drawer.hidden = true), 750);
   lastFocus?.focus({ preventScroll: true });
 }
 $$('[data-open]').forEach((b) => b.addEventListener('click', () => open(+b.dataset.open!)));

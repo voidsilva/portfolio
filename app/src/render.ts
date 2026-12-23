@@ -19,12 +19,23 @@ const roll = (t: string) => `<span class="roll"><span class="roll__a">${esc(t)}<
 const chars = (t: string, from = 0) =>
   [...t].map((c, i) => `<span class="ch" style="--i:${from + i}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
 
-/** Quebra em palavras, cada uma num "trilho" que esconde a subida. */
-const words = (t: string, cls = 'wd') =>
-  t
+/** Quebra em palavras, cada uma num "trilho" que esconde a subida. *Trechos assim* viram destaque. */
+const words = (t: string) => {
+  let em = false;
+  return t
     .split(' ')
-    .map((w, i) => `<span class="${cls}"><span style="--i:${i}">${w.startsWith('*') ? `<em>${esc(w.slice(1).replace(/\*/g, ''))}</em>` : esc(w)}</span></span>`)
+    .map((w, i) => {
+      const html = w
+        .split('*')
+        .map((part, k) => {
+          if (k > 0) em = !em;
+          return part && em ? `<em>${esc(part)}</em>` : esc(part);
+        })
+        .join('');
+      return `<span class="wd"><span style="--i:${i}">${html}</span></span>`;
+    })
     .join(' ');
+};
 
 const ext = (href: string, inner: string, cls = 'btn btn--ghost') =>
   `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer" data-magnetic>${inner}</a>`;
@@ -110,6 +121,7 @@ export function renderApp() {
     <a class="btn btn--solid btn--sm" href="#contato" data-go="contato" data-magnetic>${roll('Fale comigo')}</a>
   </div>
 </header>
+<nav class="tabbar" aria-label="Seções">${MENU.map((m) => `<a href="#${m.id}" data-go="${m.id}">${esc(m.label)}</a>`).join('')}</nav>
 
 <main id="inicio">
   <section class="hero" aria-labelledby="hero-t">
@@ -173,9 +185,9 @@ export function renderApp() {
       <div class="journey__head">
         <p class="eyebrow" data-reveal><span class="eyebrow__bar"></span>Trajetória</p>
         <h2 class="h2" id="trajetoria-t" data-split>${words('De curioso por hardware a *campeão* da feira.')}</h2>
-        <p class="journey__sub" data-reveal>Comecei abrindo o computador para ver o que tinha dentro. Hoje eu construo o que roda nele.</p>
+        <p class="journey__sub" data-reveal>Comecei querendo saber o que tinha dentro do computador. Hoje eu construo o que roda nele.</p>
       </div>
-      <ol class="tl"><span class="tl__rail" aria-hidden="true"><i></i></span>${timeline}</ol>
+      <ol class="tl"><li class="tl__rail" aria-hidden="true"><i></i></li>${timeline}</ol>
     </div>
   </section>
 
@@ -232,7 +244,7 @@ export function renderApp() {
 
 <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-t" hidden>
   <div class="drawer__veil" data-close></div>
-  <div class="drawer__panel">
+  <div class="drawer__panel" data-lenis-prevent>
     <button class="drawer__x" type="button" data-close aria-label="Fechar"><span></span><span></span></button>
     <div class="drawer__body"></div>
   </div>

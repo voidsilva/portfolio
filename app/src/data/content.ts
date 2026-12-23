@@ -36,7 +36,7 @@ export const journey: { when: string; title: string; text: string; tag?: string 
   },
   {
     when: '1º ano do ensino médio',
-    title: 'Técnico em desenvolvimento de software',
+    title: 'Desenvolvimento de software na escola',
     text: 'Entrei num ensino médio voltado para desenvolvimento de software. O hobby virou rotina e os primeiros projetos saíram do papel. O primeiro deles está no meu GitHub até hoje, e nunca vai ser apagado.',
   },
   {
@@ -78,8 +78,8 @@ export const projects: Project[] = [
       'Controle de presença das obras da Curitiba Empreiteira. O ponto é batido pelo rosto, com relatórios, auditoria e confirmação por e-mail.',
     problem: 'Saber quem chegou em cada obra, todos os dias, sem folha de papel e sem depender de geolocalização.',
     solution:
-      'O reconhecimento roda com InsightFace/ArcFace num container separado e identifica até cinco rostos por leitura. RH, gestor de obra e supervisor têm perfis próprios, e os relatórios saem em PDF, XLSX e CSV.',
-    highlights: ['Até 5 rostos por leitura', '3 perfis de acesso', 'Relatórios PDF · XLSX · CSV'],
+      'O reconhecimento roda com InsightFace/ArcFace num container separado e identifica até cinco rostos por leitura. São cinco perfis de acesso, do funcionário ao administrador, e os relatórios saem em PDF, XLSX e CSV.',
+    highlights: ['Até 5 rostos por leitura', '5 perfis de acesso', 'Relatórios PDF · XLSX · CSV'],
     stack: ['React', 'TypeScript', 'Python', 'FastAPI', 'InsightFace', 'ONNX Runtime', 'Supabase', 'Docker'],
     repo: 'https://github.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial',
     demo: { url: 'https://curitiba-gestao.vercel.app', label: 'Sistema (requer login)' },

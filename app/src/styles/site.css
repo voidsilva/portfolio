@@ -209,10 +209,13 @@ a:hover > .roll .roll__b, button:hover > .roll .roll__b, a:hover .roll .roll__b,
 [data-theme='light'] .ic--sun { transform: rotate(90deg) scale(0); opacity: 0; }
 [data-theme='light'] .ic--moon { transform: none; opacity: 1; }
 
+/* Menu do celular: barra embaixo, ao alcance do polegar */
+.tabbar { display: none; }
+
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 128px 0 32px; overflow: hidden; }
 .hero__bg { position: absolute; inset: 0; pointer-events: none; }
-.hero__glow { position: absolute; left: var(--mx, 70%); top: var(--my, 40%); width: 900px; height: 900px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--purple) 22%, transparent), transparent 70%); transition: left 1.2s var(--ease), top 1.2s var(--ease); }
+.hero__glow { position: absolute; left: -450px; top: -450px; width: 900px; height: 900px; transform: translate3d(var(--mx, 70vw), var(--my, 40vh), 0); background: radial-gradient(closest-side, color-mix(in srgb, var(--purple) 22%, transparent), transparent 70%); transition: transform 1.2s var(--ease); }
 .hero__grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 72px 72px; mask-image: radial-gradient(ellipse 70% 60% at 60% 40%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 40%, #000 20%, transparent 75%); opacity: 0.6; }
 .hero__in { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 56px; }
 .hero__name { margin: 0 0 28px; font-weight: 500; font-size: clamp(72px, 12.4vw, 196px); line-height: 0.86; letter-spacing: -0.065em; margin-left: -0.05em; }
@@ -458,6 +461,12 @@ a:hover > .roll .roll__b, button:hover > .roll .roll__b, a:hover .roll .roll__b,
 @media (max-width: 720px) {
   :root { --wrap: calc(100vw - 36px); }
   .nav { display: none; }
+  .tabbar { position: fixed; z-index: 60; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; padding: 5px; border-radius: 999px; background: color-mix(in srgb, var(--card) 86%, transparent); border: 1px solid var(--line2); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transform: translateX(-50%); transition: transform 0.7s var(--ease); }
+  .is-loading .tabbar { transform: translate(-50%, 200%); }
+  .tabbar a { padding: 12px 13px; border-radius: 999px; font-size: 13px; line-height: 1; color: var(--mut); transition: color 0.3s, background-color 0.4s; }
+  .tabbar a.is-on { color: var(--on-solid); background: var(--solid); }
+  .foot { padding-bottom: 72px; }
+  .toast { bottom: 84px; }
   .head { padding-left: 14px; }
   .hero { padding-top: 110px; }
   .hero__name { font-size: clamp(64px, 21vw, 120px); }
