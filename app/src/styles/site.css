@@ -180,16 +180,15 @@ footer { padding-top: clamp(104px, 17vh, 176px); }
 .next .ico { grid-area: 1 / 2 / span 2; transition: translate 0.4s var(--out); }
 
 /* passagem do cartão para a janela */
-::view-transition { pointer-events: none; }
 .is-print { view-transition-name: print; }
 .vt-sheet .sheet[open] { view-transition-name: sheet; }
-.vt-sheet::view-transition-group(*) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.3, 0.9, 0.25, 1); }
+.vt-sheet::view-transition-group(*) { animation-duration: 0.46s; animation-timing-function: cubic-bezier(0.3, 0.9, 0.25, 1); }
 .vt-sheet::view-transition-group(print) { z-index: 1; }
-.vt-sheet::view-transition-old(root), .vt-sheet::view-transition-new(root) { animation-duration: 0.35s; }
+.vt-sheet::view-transition-old(root), .vt-sheet::view-transition-new(root) { animation-duration: 0.3s; }
 .vt-sheet::view-transition-old(print), .vt-sheet::view-transition-new(print) { height: 100%; object-fit: cover; object-position: left top; border-radius: 14px; }
 .vt-sheet::view-transition-old(print) { animation: none; opacity: 0; }
 .vt-sheet::view-transition-new(print) { animation: none; mix-blend-mode: normal; }
-.vt-sheet::view-transition-new(sheet) { animation: sheet 0.5s var(--out) both; }
+.vt-sheet::view-transition-new(sheet) { animation: sheet 0.45s var(--out) both; }
 .vt-sheet::view-transition-old(sheet) { animation: sheet 0.24s ease-in reverse both; }
 
 /* troca de tema */
