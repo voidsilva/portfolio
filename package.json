@@ -8,9 +8,6 @@
     "build": "tsc -p . && node -e \"require('fs').rmSync('assets',{recursive:true,force:true})\" && vite build",
     "preview": "vite preview --outDir .."
   },
-  "dependencies": {
-    "lenis": "^1.1.13"
-  },
   "devDependencies": {
     "typescript": "^5.6.3",
     "vite": "^5.4.10"

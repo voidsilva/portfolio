@@ -4,116 +4,89 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Paulo Silva · Desenvolvedor full stack</title>
-    <meta name="description" content="Paulo Silva, desenvolvedor full stack. Faço o sistema que a sua empresa abre todo dia para trabalhar." />
-    <meta name="theme-color" content="#0E1B27" />
+    <meta name="description" content="Paulo Silva, desenvolvedor full stack. Sistemas web para empresas que cansaram da planilha." />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content="Paulo Silva · Desenvolvedor full stack" />
     <meta property="og:description" content="Faço o sistema que a equipe abre todo dia para trabalhar." />
     <meta property="og:url" content="https://silvadev.xyz" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet" />
-    <script>document.documentElement.classList.add("js")</script>
-    <script type="module" crossorigin src="/assets/index-DKhRv3nE.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-WutJuy-N.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet" />
+    <script>var r=document.documentElement;r.classList.add("js");try{var t=localStorage.getItem("tema");if(t)r.dataset.tema=t}catch(e){}</script>
+    <script type="module" crossorigin src="/assets/index-Ct-bLKKz.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DFiYhoCB.css">
   </head>
   <body>
     
-<a class="skip" href="#sobre">Pular para o conteúdo</a>
-
+<a class="skip" href="#projetos">Pular para os projetos</a>
 <header class="head">
-  <a class="brand" href="#inicio" data-go="inicio" aria-label="SilvaDev, voltar ao início"><svg class="mark" viewBox="0 0 64 64" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 18H19a7 7 0 0 0 0 14h8a7 7 0 0 1 0 14H11" stroke="currentColor"/><path d="M36 12h1a20 20 0 0 1 0 40h-1" stroke="currentColor" opacity=".55"/></svg><span>SilvaDev</span></a>
-  <nav class="nav" aria-label="Seções"><span class="nav__on" aria-hidden="true"></span><a href="#projetos" data-go="projetos">Projetos</a><a href="#sobre" data-go="sobre">Sobre</a><a href="#contato" data-go="contato">Contato</a></nav>
+  <div class="wrap head__in">
+    <a class="brand" href="#inicio" aria-label="SilvaDev, voltar ao início"><svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 18H19a7 7 0 0 0 0 14h8a7 7 0 0 1 0 14H11"/><path d="M36 12h1a20 20 0 0 1 0 40h-1" opacity=".4"/></svg><span>SilvaDev</span></a>
+    <nav class="nav" aria-label="Seções"><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+    <button class="theme" type="button" aria-label="Trocar entre tema claro e escuro">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6.200"/><path d="M10 3.800a6.200 6.200 0 0 1 0 12.400Z" fill="currentColor"/></svg>
+    </button>
+  </div>
 </header>
 
-<main>
-  <section class="street" id="inicio">
-    <div class="street__stage">
-      <div class="shops" id="projetos"><article class="shop shop--wide" style="--paint:#5aa3dc" aria-labelledby="p-pontofacial">
-        <div class="shop__pic">
-          <button type="button" class="shop__shot" data-open="0" aria-label="Ver detalhes de Ponto Facial"><img src="/pontofacial.webp" alt="Visão geral do sistema de ponto facial da Curitiba Empreiteira" width="1600" height="1000" decoding="async" /><span class="sweep" aria-hidden="true"></span></button>
-        </div>
-        <div class="shop__txt">
-          <h2 id="p-pontofacial"><span class="w"><span style="--i:0">Ponto</span></span> <span class="w"><span style="--i:1">Facial</span></span></h2>
-          <p>A pessoa olha para a câmera e o ponto está batido. Reconhece até cinco rostos de uma vez e confirma por e-mail. Foi o projeto que venceu a feira de tecnologia.</p>
-          <p class="shop__cta"><button type="button" class="btn" data-open="0"><span>Ver por dentro</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></button></p>
-        </div>
-      </article><article class="shop" style="--paint:#d9708f" aria-labelledby="p-belaways">
-        <div class="shop__pic">
-          <button type="button" class="shop__shot" data-open="1" aria-label="Ver detalhes de Belaways Intelligence"><img src="/belaways.webp" alt="Painel central do Belaways Intelligence em modo escuro" width="1600" height="1000" decoding="async" /></button>
-        </div>
-        <div class="shop__txt">
-          <h2 id="p-belaways"><span class="w"><span style="--i:0">Belaways</span></span> <span class="w"><span style="--i:1">Intelligence</span></span></h2>
-          <p>Junta num painel só o estoque, os pedidos, a logística e os alertas da Belaways, que antes ficavam em ferramentas separadas.</p>
-          <p class="shop__cta"><button type="button" class="btn" data-open="1"><span>Ver por dentro</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></button></p>
-        </div>
-      </article><article class="shop" style="--paint:#4fbf86" aria-labelledby="p-greensmanage">
-        <div class="shop__pic">
-          <button type="button" class="shop__shot" data-open="2" aria-label="Ver detalhes de GreensManage"><img src="/greensmanage.webp" alt="Painel do GreensManage com banca, ROI e evolução em 30 dias" width="1600" height="1000" decoding="async" /></button>
-        </div>
-        <div class="shop__txt">
-          <h2 id="p-greensmanage"><span class="w"><span style="--i:0">GreensManage</span></span></h2>
-          <p>Cada pessoa cria a conta, registra as entradas e acompanha saldo, retorno e meta do mês.</p>
-          <p class="shop__cta"><button type="button" class="btn" data-open="2"><span>Ver por dentro</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></button></p>
-        </div>
-      </article><article class="shop" style="--paint:#f0834e" aria-labelledby="p-puxa">
-        <div class="shop__pic">
-          <button type="button" class="shop__shot" data-open="3" aria-label="Ver detalhes de PUXA"><img src="/puxa.webp" alt="Tela inicial do PUXA: cola o link, leva o arquivo" width="1600" height="1000" decoding="async" /></button>
-        </div>
-        <div class="shop__txt">
-          <h2 id="p-puxa"><span class="w"><span style="--i:0">PUXA</span></span></h2>
-          <p>Cole um link do YouTube, TikTok ou Instagram, corte o trecho que quer e baixe. Funciona sem instalar nada.</p>
-          <p class="shop__cta"><button type="button" class="btn" data-open="3"><span>Ver por dentro</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></button></p>
-        </div>
+<main id="inicio">
+  <section class="hero wrap" aria-labelledby="hero-t">
+    <h1 id="hero-t">Sistemas web para empresas que cansaram da planilha.</h1>
+    <p class="hero__text">Sou Paulo Silva, desenvolvedor full stack. Cuido da tela, do servidor e do banco de dados.</p>
+    <p class="actions"><a class="btn" href="#projetos">Ver projetos</a><a class="btn btn--soft" href="#contato">Falar comigo</a></p>
+  </section>
+
+  <section class="wrap work" id="projetos" aria-labelledby="projetos-t">
+    <h2 class="sr" id="projetos-t">Projetos</h2>
+    <div class="grid"><article class="card" data-in>
+        <button class="card__open" type="button" data-open="0" aria-labelledby="p-greensmanage"></button>
+        <div class="card__pic"><img src="/greensmanage.webp" alt="Painel do GreensManage com banca, ROI e evolução em 30 dias" width="1600" height="1000" fetchpriority="high" decoding="async" /></div>
+        <div class="card__txt"><h3 id="p-greensmanage">GreensManage</h3><p>Gestão de banca por assinatura</p><span class="card__go" aria-hidden="true">Ver projeto</span></div>
+      </article><article class="card" data-in>
+        <button class="card__open" type="button" data-open="1" aria-labelledby="p-belaways"></button>
+        <div class="card__pic"><img src="/belaways.webp" alt="Painel central do Belaways Intelligence em modo escuro" width="1600" height="1000" loading="lazy" decoding="async" /></div>
+        <div class="card__txt"><h3 id="p-belaways">Belaways Intelligence</h3><p>Sistema interno de uma empresa de cosméticos</p><span class="card__go" aria-hidden="true">Ver projeto</span></div>
+      </article><article class="card" data-in>
+        <button class="card__open" type="button" data-open="2" aria-labelledby="p-pontofacial"></button>
+        <div class="card__pic"><img src="/pontofacial.webp" alt="Visão geral do sistema de ponto facial da Curitiba Empreiteira" width="1600" height="1000" loading="lazy" decoding="async" /></div>
+        <div class="card__txt"><h3 id="p-pontofacial">Ponto Facial</h3><p>Reconhecimento facial para obras</p><span class="card__go" aria-hidden="true">Ver projeto</span></div>
+      </article><article class="card" data-in>
+        <button class="card__open" type="button" data-open="3" aria-labelledby="p-puxa"></button>
+        <div class="card__pic"><img src="/puxa.webp" alt="Tela inicial do PUXA: cola o link, leva o arquivo" width="1600" height="1000" loading="lazy" decoding="async" /></div>
+        <div class="card__txt"><h3 id="p-puxa">PUXA</h3><p>Baixar e editar mídia no navegador</p><span class="card__go" aria-hidden="true">Ver projeto</span></div>
       </article></div>
-      <canvas class="street__gate" aria-hidden="true"></canvas>
-      <div class="hero">
-        <div class="hero__spot"></div>
-        <div class="hero__text">
-          <h1 class="hero__t"><span class="sr">Paulo Silva. </span><span class="w"><span style="--i:0">Desenvolvedor</span></span> <span class="w"><span style="--i:1">full</span></span> <span class="w"><span style="--i:2">stack</span></span></h1>
-          <p class="hero__lead">Faço o sistema que a sua empresa abre todo dia para trabalhar.</p>
-          <p class="hero__cta"><a class="btn" href="#projetos" data-go="projetos"><span>Ver projetos</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></a><a class="btn btn--line" href="https://github.com/voidsilva" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8a10.2 10.2 0 0 0-3.2 19.9c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.3-3.5-1.3-.4-1.2-1.1-1.5-1.1-1.5-1-.6 0-.6 0-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.8 0-.2-.4-1.2.2-2.6 0 0 .8-.3 2.7 1a9.500 9.500 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .6 1.400.2 2.400.1 2.600.7.8 1 1.700 1 2.800 0 3.900-2.300 4.800-4.600 5.100.4.3.700.9.700 1.900v2.800c0 .3.200.6.700.500A10.200 10.200 0 0 0 12 1.800Z"/></svg><span>GitHub</span></a></p>
-        </div>
-      </div>
-      <nav class="index" aria-label="Projetos"><button type="button" data-shop="0">Ponto Facial</button><button type="button" data-shop="1">Belaways</button><button type="button" data-shop="2">GreensManage</button><button type="button" data-shop="3">PUXA</button></nav>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="mais-t">
+    <h2 id="mais-t" data-in>Outros trabalhos</h2>
+    <ul class="list" data-in><li><a href="https://github.com/voidsilva/api-rest-tarefas" target="_blank" rel="noopener noreferrer"><span class="list__n">API REST de Tarefas</span><span class="list__t">Zero dependências: TypeScript nativo no Node 22, JWT feito à mão, scrypt, paginação, Docker e CI.</span><svg class="ico ico--out" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 13.500 13.500 6.500M7.500 6.500h6v6"/></svg></a></li><li><a href="https://paradoxxx.vercel.app" target="_blank" rel="noopener noreferrer"><span class="list__n">Paradoxo</span><span class="list__t">Filosofia em pinturas: um triângulo de Penrose em 3D leva para dois sites sobre Dostoiévski e Montaigne.</span><svg class="ico ico--out" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 13.500 13.500 6.500M7.500 6.500h6v6"/></svg></a></li><li><a href="https://projeto-controle-de-gastos-robinson.vercel.app" target="_blank" rel="noopener noreferrer"><span class="list__n">BuyBrazil10 · Financeiro</span><span class="list__t">Controle de gastos com dashboard, plano de contas, orçamento por categoria e relatórios em PDF.</span><svg class="ico ico--out" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 13.500 13.500 6.500M7.500 6.500h6v6"/></svg></a></li><li><a href="https://github.com/voidsilva/revisao-adversarial" target="_blank" rel="noopener noreferrer"><span class="list__n">Revisão Adversarial</span><span class="list__t">Skill para Claude Code em PT-BR: uma IA revisa o trabalho de outra, roda os testes e dá o veredito.</span><svg class="ico ico--out" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 13.500 13.500 6.500M7.500 6.500h6v6"/></svg></a></li><li><a href="https://api-paradox-seven.vercel.app" target="_blank" rel="noopener noreferrer"><span class="list__n">API Paradox</span><span class="list__t">API pública de frases no espírito de O Idiota que nunca entrega a mesma frase duas vezes.</span><svg class="ico ico--out" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 13.500 13.500 6.500M7.500 6.500h6v6"/></svg></a></li><li><a href="https://github.com/voidsilva/JogoAlannis.github.io" target="_blank" rel="noopener noreferrer"><span class="list__n">JogoAlannis</span><span class="list__t">Meu primeiro projeto. Vai ficar no GitHub para sempre.</span><svg class="ico ico--out" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 13.500 13.500 6.500M7.500 6.500h6v6"/></svg></a></li></ul>
+  </section>
+
+  <section class="wrap sec about" id="sobre" aria-labelledby="sobre-t">
+    <div class="about__l" data-in>
+      <h2 id="sobre-t">Sobre</h2>
+      <p class="about__p">Ganhei meu primeiro computador aos 11 anos e passava as tardes vendo vídeos de hardware. A curiosidade virou curso, o curso virou projeto, e hoje faço sistemas inteiros, da ideia até o ar.</p>
+      <dl class="tools"><div><dt>Telas</dt><dd>TypeScript, React, Next.js</dd></div><div><dt>Servidor</dt><dd>Node.js, Express, FastAPI</dd></div><div><dt>Dados</dt><dd>PostgreSQL, Supabase</dd></div><div><dt>Publicação</dt><dd>Docker, Vercel</dd></div></dl>
     </div>
+    <ol class="path" data-in><li><p class="path__w">Aos 11 anos</p><div><h3>Primeiro notebook</h3><p>Passava as tardes vendo vídeos de hardware.</p></div></li><li><p class="path__w">Antes do ensino médio</p><div><h3>Curso de back-end</h3><p>Dois anos de estudo. O certificado está em emissão.</p></div></li><li><p class="path__w">1º ano</p><div><h3>Software na escola</h3><p>Ensino médio voltado para a área e primeiro projeto publicado.</p></div></li><li><p class="path__w">2º ano</p><div><h3>Campeão da feira</h3><p>Primeiro lugar em tecnologia com o Ponto Facial.</p></div></li><li><p class="path__w">Agora</p><div><h3>Rumo ao terceirão</h3><p>Depois, graduação na área.</p></div></li></ol>
   </section>
-
-  <section class="more wrap" id="mais" aria-labelledby="mais-t">
-    <h2 class="h2" id="mais-t" data-in><span class="w"><span style="--i:0">Também</span></span> <span class="w"><span style="--i:1">no</span></span> <span class="w"><span style="--i:2">GitHub</span></span></h2>
-    <ul class="rows"><li data-in><a class="row" href="https://github.com/voidsilva/api-rest-tarefas" target="_blank" rel="noopener noreferrer"><span class="row__name">API REST de Tarefas</span><span class="row__note">Zero dependências: TypeScript nativo no Node 22, JWT feito à mão, scrypt, paginação, Docker e CI.</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></a></li><li data-in><a class="row" href="https://paradoxxx.vercel.app" target="_blank" rel="noopener noreferrer" data-preview="/paradox.webp"><span class="row__name">Paradoxo</span><span class="row__note">Filosofia em pinturas: um triângulo de Penrose em 3D leva para dois sites sobre Dostoiévski e Montaigne.</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></a></li><li data-in><a class="row" href="https://projeto-controle-de-gastos-robinson.vercel.app" target="_blank" rel="noopener noreferrer" data-preview="/gastos.webp"><span class="row__name">BuyBrazil10 · Financeiro</span><span class="row__note">Controle de gastos com dashboard, plano de contas, orçamento por categoria e relatórios em PDF.</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></a></li><li data-in><a class="row" href="https://github.com/voidsilva/revisao-adversarial" target="_blank" rel="noopener noreferrer"><span class="row__name">Revisão Adversarial</span><span class="row__note">Skill para Claude Code em PT-BR: uma IA revisa o trabalho de outra, roda os testes e dá o veredito.</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></a></li><li data-in><a class="row" href="https://api-paradox-seven.vercel.app" target="_blank" rel="noopener noreferrer"><span class="row__name">API Paradox</span><span class="row__note">API pública de frases no espírito de O Idiota que nunca entrega a mesma frase duas vezes.</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></a></li><li data-in><a class="row" href="https://github.com/voidsilva/JogoAlannis.github.io" target="_blank" rel="noopener noreferrer"><span class="row__name">JogoAlannis</span><span class="row__note">Meu primeiro projeto. Vai ficar no GitHub para sempre.</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></a></li></ul>
-    <div class="preview" aria-hidden="true"><img alt="" /></div>
-  </section>
-
-  <div class="end">
-    <section class="about" id="sobre" aria-labelledby="sobre-t">
-      <div class="wrap">
-        <h2 class="h2" id="sobre-t" data-in><span class="w"><span style="--i:0">Como</span></span> <span class="w"><span style="--i:1">cheguei</span></span> <span class="w"><span style="--i:2">aqui</span></span></h2>
-        <ol class="trail" data-in><li class="trail__run" aria-hidden="true"><i></i></li><li class="trail__item"><p>Aos 11 anos</p><h3>Primeiro notebook</h3><p>Passava as tardes vendo vídeos de hardware.</p></li><li class="trail__item"><p>Antes do ensino médio</p><h3>Curso de back-end</h3><p>Dois anos de estudo. O certificado está em emissão.</p></li><li class="trail__item"><p>1º ano</p><h3>Software na escola</h3><p>Ensino médio voltado para a área e primeiro projeto publicado.</p></li><li class="trail__item"><p>2º ano</p><h3>Campeão da feira</h3><p>Primeiro lugar em tecnologia com o Ponto Facial.</p></li><li class="trail__item"><p>Agora</p><h3>Rumo ao terceirão</h3><p>Depois, graduação na área.</p></li></ol>
-        <p class="about__tools">Trabalho com TypeScript, React e Next.js nas telas, Node.js, Express e FastAPI no servidor, PostgreSQL e Supabase nos dados, Docker e Vercel para publicar.</p>
-      </div>
-    </section>
-    <footer class="contact" id="contato">
-      <div class="contact__stage">
-        <canvas class="contact__gate" aria-hidden="true"></canvas>
-        <div class="contact__in">
-          <h2 class="contact__t"><span class="w"><span style="--i:0">Vamos</span></span> <span class="w"><span style="--i:1">abrir</span></span> <span class="w"><span style="--i:2">o</span></span> <span class="w"><span style="--i:3">seu?</span></span></h2>
-          <p class="contact__lead">Me conta o que a sua empresa ainda faz na mão.</p>
-          <p class="contact__row"><a class="mail" href="mailto:prs341450@gmail.com" aria-label="prs341450@gmail.com"><span aria-hidden="true" style="--i:0">p</span><span aria-hidden="true" style="--i:1">r</span><span aria-hidden="true" style="--i:2">s</span><span aria-hidden="true" style="--i:3">3</span><span aria-hidden="true" style="--i:4">4</span><span aria-hidden="true" style="--i:5">1</span><span aria-hidden="true" style="--i:6">4</span><span aria-hidden="true" style="--i:7">5</span><span aria-hidden="true" style="--i:8">0</span><span aria-hidden="true" style="--i:9">@</span><span aria-hidden="true" style="--i:10">g</span><span aria-hidden="true" style="--i:11">m</span><span aria-hidden="true" style="--i:12">a</span><span aria-hidden="true" style="--i:13">i</span><span aria-hidden="true" style="--i:14">l</span><span aria-hidden="true" style="--i:15">.</span><span aria-hidden="true" style="--i:16">c</span><span aria-hidden="true" style="--i:17">o</span><span aria-hidden="true" style="--i:18">m</span></a><button class="btn btn--line" type="button" data-copy="prs341450@gmail.com"><span class="copy"><span>Copiar e-mail</span><span aria-hidden="true">E-mail copiado</span></span></button></p>
-          <p class="contact__foot"><span>© 2026 Paulo Silva</span><a href="https://github.com/voidsilva" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#inicio" data-go="inicio">Voltar ao topo</a></p>
-        </div>
-      </div>
-    </footer>
-  </div>
 </main>
 
-<div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-t" hidden>
-  <div class="drawer__veil" data-close></div>
-  <div class="drawer__panel" data-lenis-prevent>
-    <button class="drawer__x" type="button" data-close>Fechar</button>
-    <div class="drawer__body"></div>
+<footer class="wrap" id="contato">
+  <div class="contact" data-in>
+    <h2>Tem um processo preso na planilha?</h2>
+    <p>Me conta como funciona hoje. Eu respondo por e-mail.</p>
+    <p class="actions"><a class="btn" href="mailto:prs341450@gmail.com">prs341450@gmail.com</a><button class="btn btn--soft copy" type="button" data-copy="prs341450@gmail.com"><span class="copy__a">Copiar e-mail</span><span class="copy__b" aria-hidden="true"><svg class="ico " viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>Copiado</span></button></p>
   </div>
-</div>
-<script type="application/json" id="data-projects">[{"id":"pontofacial","name":"Ponto Facial","kicker":"Reconhecimento facial para obras","year":"2026","summary":"A pessoa olha para a câmera e o ponto está batido. Reconhece até cinco rostos de uma vez e confirma por e-mail. Foi o projeto que venceu a feira de tecnologia.","problem":"Saber quem chegou em cada obra, todos os dias, sem folha de papel e sem depender de geolocalização.","solution":"O reconhecimento roda com InsightFace/ArcFace num container separado e identifica até cinco rostos por leitura. São cinco perfis de acesso, do funcionário ao administrador, e os relatórios saem em PDF, XLSX e CSV.","stack":["React","TypeScript","Python","FastAPI","InsightFace","ONNX Runtime","Supabase","Docker"],"repo":"https://github.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial","demo":{"url":"https://curitiba-gestao.vercel.app","label":"Sistema (requer login)"},"image":{"src":"/pontofacial.webp","alt":"Visão geral do sistema de ponto facial da Curitiba Empreiteira"},"sign":{"name":"Ponto Facial","paint":"#5aa3dc"}},{"id":"belaways","name":"Belaways Intelligence","kicker":"Sistema interno de uma empresa de cosméticos","year":"2026","summary":"Junta num painel só o estoque, os pedidos, a logística e os alertas da Belaways, que antes ficavam em ferramentas separadas.","problem":"A operação dependia de informações espalhadas entre Tray, Tiny e Supabase.","solution":"Um painel que conversa com essas ferramentas sem substituí-las, com quatro papéis de acesso, validação com Zod, Supabase Realtime e logs que escondem tokens e segredos.","stack":["React","TypeScript","Tailwind CSS","TanStack Query","Express","Zod","Supabase","PostgreSQL"],"repo":"https://github.com/voidsilva/Belaways-ERP","demo":{"url":"https://belaways-erp.vercel.app","label":"Ao vivo (requer login)"},"image":{"src":"/belaways.webp","alt":"Painel central do Belaways Intelligence em modo escuro"},"sign":{"name":"Belaways","paint":"#d9708f"}},{"id":"greensmanage","name":"GreensManage","kicker":"Gestão de banca por assinatura","year":"2026","summary":"Cada pessoa cria a conta, registra as entradas e acompanha saldo, retorno e meta do mês.","problem":"Quem gerencia banca costuma controlar tudo em planilha, sem visão de ROI nem de meta.","solution":"Next.js 16 com Server Actions, Supabase Auth e Row Level Security para cada usuário ver só os próprios dados. Tem modo demo sem backend, tema claro e escuro e testes com Vitest.","stack":["Next.js","React 19","TypeScript","Tailwind CSS","Supabase","Zod","Vitest"],"repo":"https://github.com/voidsilva/greensmanage","demo":{"url":"https://greensmanage.vercel.app","label":"Ao vivo"},"image":{"src":"/greensmanage.webp","alt":"Painel do GreensManage com banca, ROI e evolução em 30 dias"},"sign":{"name":"Greens Manage","paint":"#4fbf86"}},{"id":"puxa","name":"PUXA","kicker":"Baixar e editar mídia no navegador","year":"2026","summary":"Cole um link do YouTube, TikTok ou Instagram, corte o trecho que quer e baixe. Funciona sem instalar nada.","problem":"Baixar, cortar e converter um vídeo costuma exigir três programas diferentes.","solution":"O download passa por um servidor cobalt; o resto roda no aparelho de quem usa: editor de áudio com forma de onda, editor de vídeo com 9:16, GIF e gerador de comandos do yt-dlp.","stack":["JavaScript","Web Audio API","cobalt","Vercel","Render"],"repo":"https://github.com/voidsilva/Puxe","demo":{"url":"https://voidsilva.github.io/Puxe/","label":"Ao vivo"},"image":{"src":"/puxa.webp","alt":"Tela inicial do PUXA: cola o link, leva o arquivo"},"sign":{"name":"Puxa","paint":"#f0834e"}}]</script>
+  <p class="foot"><span>© 2026 Paulo Silva</span><a href="https://github.com/voidsilva" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#inicio">Voltar ao topo</a></p>
+</footer>
+
+<dialog class="sheet" aria-labelledby="sheet-t">
+  <button class="sheet__x" type="button" aria-label="Fechar"><svg class="ico " viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.500 5.500 9 9M14.500 5.500l-9 9"/></svg></button>
+  <div class="sheet__body"></div>
+</dialog>
+<p class="sr" role="status"></p>
+<script type="application/json" id="data-projects">[{"id":"greensmanage","name":"GreensManage","kicker":"Gestão de banca por assinatura","year":"2026","summary":"Cada pessoa cria a conta, registra as entradas e acompanha saldo, retorno e meta do mês.","problem":"Quem gerencia banca costuma controlar tudo em planilha, sem visão de ROI nem de meta.","solution":"Next.js 16 com Server Actions, Supabase Auth e Row Level Security para cada usuário ver só os próprios dados. Tem modo demo sem backend, tema claro e escuro e testes com Vitest.","stack":["Next.js","React 19","TypeScript","Tailwind CSS","Supabase","Zod","Vitest"],"repo":"https://github.com/voidsilva/greensmanage","demo":{"url":"https://greensmanage.vercel.app","label":"Ao vivo"},"image":{"src":"/greensmanage.webp","alt":"Painel do GreensManage com banca, ROI e evolução em 30 dias"}},{"id":"belaways","name":"Belaways Intelligence","kicker":"Sistema interno de uma empresa de cosméticos","year":"2026","summary":"Junta num painel só o estoque, os pedidos, a logística e os alertas da Belaways, que antes ficavam em ferramentas separadas.","problem":"A operação dependia de informações espalhadas entre Tray, Tiny e Supabase.","solution":"Um painel que conversa com essas ferramentas sem substituí-las, com quatro papéis de acesso, validação com Zod, Supabase Realtime e logs que escondem tokens e segredos.","stack":["React","TypeScript","Tailwind CSS","TanStack Query","Express","Zod","Supabase","PostgreSQL"],"repo":"https://github.com/voidsilva/Belaways-ERP","demo":{"url":"https://belaways-erp.vercel.app","label":"Ao vivo (requer login)"},"image":{"src":"/belaways.webp","alt":"Painel central do Belaways Intelligence em modo escuro"}},{"id":"pontofacial","name":"Ponto Facial","kicker":"Reconhecimento facial para obras","year":"2026","summary":"A pessoa olha para a câmera e o ponto está batido. Reconhece até cinco rostos de uma vez e confirma por e-mail. Foi o projeto que venceu a feira de tecnologia.","problem":"Saber quem chegou em cada obra, todos os dias, sem folha de papel e sem depender de geolocalização.","solution":"O reconhecimento roda com InsightFace/ArcFace num container separado e identifica até cinco rostos por leitura. São cinco perfis de acesso, do funcionário ao administrador, e os relatórios saem em PDF, XLSX e CSV.","stack":["React","TypeScript","Python","FastAPI","InsightFace","ONNX Runtime","Supabase","Docker"],"repo":"https://github.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial","demo":{"url":"https://curitiba-gestao.vercel.app","label":"Sistema (requer login)"},"image":{"src":"/pontofacial.webp","alt":"Visão geral do sistema de ponto facial da Curitiba Empreiteira"}},{"id":"puxa","name":"PUXA","kicker":"Baixar e editar mídia no navegador","year":"2026","summary":"Cole um link do YouTube, TikTok ou Instagram, corte o trecho que quer e baixe. Funciona sem instalar nada.","problem":"Baixar, cortar e converter um vídeo costuma exigir três programas diferentes.","solution":"O download passa por um servidor cobalt; o resto roda no aparelho de quem usa: editor de áudio com forma de onda, editor de vídeo com 9:16, GIF e gerador de comandos do yt-dlp.","stack":["JavaScript","Web Audio API","cobalt","Vercel","Render"],"repo":"https://github.com/voidsilva/Puxe","demo":{"url":"https://voidsilva.github.io/Puxe/","label":"Ao vivo"},"image":{"src":"/puxa.webp","alt":"Tela inicial do PUXA: cola o link, leva o arquivo"}}]</script>
   </body>
 </html>

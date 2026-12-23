@@ -9,9 +9,12 @@ export const profile = {
 };
 
 export const hero = {
-  title: 'Desenvolvedor full stack',
-  text: 'Faço o sistema que a sua empresa abre todo dia para trabalhar.',
+  title: 'Sistemas web para empresas que cansaram da planilha.',
+  text: 'Sou Paulo Silva, desenvolvedor full stack. Cuido da tela, do servidor e do banco de dados.',
 };
+
+export const about =
+  'Ganhei meu primeiro computador aos 11 anos e passava as tardes vendo vídeos de hardware. A curiosidade virou curso, o curso virou projeto, e hoje faço sistemas inteiros, da ideia até o ar.';
 
 /** Trajetória curta, no fim da página. */
 export const journey: { when: string; title: string; text: string }[] = [
@@ -34,26 +37,23 @@ export interface Project {
   repo?: string;
   demo?: { url: string; label: string };
   image: { src: string; alt: string };
-  /** O que vai pintado no portão, e a cor da tinta. */
-  sign: { name: string; paint: string };
 }
 
 export const projects: Project[] = [
   {
-    id: 'pontofacial',
-    name: 'Ponto Facial',
-    kicker: 'Reconhecimento facial para obras',
+    id: 'greensmanage',
+    name: 'GreensManage',
+    kicker: 'Gestão de banca por assinatura',
     year: '2026',
     summary:
-      'A pessoa olha para a câmera e o ponto está batido. Reconhece até cinco rostos de uma vez e confirma por e-mail. Foi o projeto que venceu a feira de tecnologia.',
-    problem: 'Saber quem chegou em cada obra, todos os dias, sem folha de papel e sem depender de geolocalização.',
+      'Cada pessoa cria a conta, registra as entradas e acompanha saldo, retorno e meta do mês.',
+    problem: 'Quem gerencia banca costuma controlar tudo em planilha, sem visão de ROI nem de meta.',
     solution:
-      'O reconhecimento roda com InsightFace/ArcFace num container separado e identifica até cinco rostos por leitura. São cinco perfis de acesso, do funcionário ao administrador, e os relatórios saem em PDF, XLSX e CSV.',
-    stack: ['React', 'TypeScript', 'Python', 'FastAPI', 'InsightFace', 'ONNX Runtime', 'Supabase', 'Docker'],
-    repo: 'https://github.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial',
-    demo: { url: 'https://curitiba-gestao.vercel.app', label: 'Sistema (requer login)' },
-    image: { src: '/pontofacial.webp', alt: 'Visão geral do sistema de ponto facial da Curitiba Empreiteira' },
-    sign: { name: 'Ponto Facial', paint: '#5aa3dc' },
+      'Next.js 16 com Server Actions, Supabase Auth e Row Level Security para cada usuário ver só os próprios dados. Tem modo demo sem backend, tema claro e escuro e testes com Vitest.',
+    stack: ['Next.js', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Zod', 'Vitest'],
+    repo: 'https://github.com/voidsilva/greensmanage',
+    demo: { url: 'https://greensmanage.vercel.app', label: 'Ao vivo' },
+    image: { src: '/greensmanage.webp', alt: 'Painel do GreensManage com banca, ROI e evolução em 30 dias' },
   },
   {
     id: 'belaways',
@@ -69,23 +69,21 @@ export const projects: Project[] = [
     repo: 'https://github.com/voidsilva/Belaways-ERP',
     demo: { url: 'https://belaways-erp.vercel.app', label: 'Ao vivo (requer login)' },
     image: { src: '/belaways.webp', alt: 'Painel central do Belaways Intelligence em modo escuro' },
-    sign: { name: 'Belaways', paint: '#d9708f' },
   },
   {
-    id: 'greensmanage',
-    name: 'GreensManage',
-    kicker: 'Gestão de banca por assinatura',
+    id: 'pontofacial',
+    name: 'Ponto Facial',
+    kicker: 'Reconhecimento facial para obras',
     year: '2026',
     summary:
-      'Cada pessoa cria a conta, registra as entradas e acompanha saldo, retorno e meta do mês.',
-    problem: 'Quem gerencia banca costuma controlar tudo em planilha, sem visão de ROI nem de meta.',
+      'A pessoa olha para a câmera e o ponto está batido. Reconhece até cinco rostos de uma vez e confirma por e-mail. Foi o projeto que venceu a feira de tecnologia.',
+    problem: 'Saber quem chegou em cada obra, todos os dias, sem folha de papel e sem depender de geolocalização.',
     solution:
-      'Next.js 16 com Server Actions, Supabase Auth e Row Level Security para cada usuário ver só os próprios dados. Tem modo demo sem backend, tema claro e escuro e testes com Vitest.',
-    stack: ['Next.js', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Zod', 'Vitest'],
-    repo: 'https://github.com/voidsilva/greensmanage',
-    demo: { url: 'https://greensmanage.vercel.app', label: 'Ao vivo' },
-    image: { src: '/greensmanage.webp', alt: 'Painel do GreensManage com banca, ROI e evolução em 30 dias' },
-    sign: { name: 'Greens Manage', paint: '#4fbf86' },
+      'O reconhecimento roda com InsightFace/ArcFace num container separado e identifica até cinco rostos por leitura. São cinco perfis de acesso, do funcionário ao administrador, e os relatórios saem em PDF, XLSX e CSV.',
+    stack: ['React', 'TypeScript', 'Python', 'FastAPI', 'InsightFace', 'ONNX Runtime', 'Supabase', 'Docker'],
+    repo: 'https://github.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial',
+    demo: { url: 'https://curitiba-gestao.vercel.app', label: 'Sistema (requer login)' },
+    image: { src: '/pontofacial.webp', alt: 'Visão geral do sistema de ponto facial da Curitiba Empreiteira' },
   },
   {
     id: 'puxa',
@@ -101,7 +99,6 @@ export const projects: Project[] = [
     repo: 'https://github.com/voidsilva/Puxe',
     demo: { url: 'https://voidsilva.github.io/Puxe/', label: 'Ao vivo' },
     image: { src: '/puxa.webp', alt: 'Tela inicial do PUXA: cola o link, leva o arquivo' },
-    sign: { name: 'Puxa', paint: '#f0834e' },
   },
 ];
 
@@ -150,8 +147,12 @@ export const more: { name: string; note: string; tags: string[]; url: string; li
   },
 ];
 
-export const tools =
-  'Trabalho com TypeScript, React e Next.js nas telas, Node.js, Express e FastAPI no servidor, PostgreSQL e Supabase nos dados, Docker e Vercel para publicar.';
+export const tools: [string, string][] = [
+  ['Telas', 'TypeScript, React, Next.js'],
+  ['Servidor', 'Node.js, Express, FastAPI'],
+  ['Dados', 'PostgreSQL, Supabase'],
+  ['Publicação', 'Docker, Vercel'],
+];
 
 export const MENU = [
   { id: 'projetos', label: 'Projetos' },
