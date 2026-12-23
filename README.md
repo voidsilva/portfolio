@@ -2,7 +2,7 @@
 
 Meu portfólio, publicado em **[silvadev.xyz](https://silvadev.xyz)**.
 
-Os projetos vêm primeiro. No meio da página, a linha que ficou na margem registrando a rolagem de quem visita vira um painel com os dados daquela visita (nada sai do navegador). A trajetória é uma faixa curta perto do fim.
+O portão de aço da minha foto virou o site: cada projeto fica atrás de um portão pintado, que sobe conforme a página rola. No fim, o último portão fecha com o meu contato.
 
 ## Stack
 
@@ -24,5 +24,6 @@ npm run build    # gera index.html e assets/ na raiz, publicados pelo GitHub Pag
 - Fotos: `public/paulo-recorte.webp` (fundo transparente) e `public/paulo-retrato.webp` (demonstração do Ponto Facial)
 - Estilo: `app/src/styles/site.css`
 - Interações: `app/src/main.ts`
-- Linha da margem e painel da visita: `app/src/trace.ts`
-- Cores: variáveis no começo de `app/src/styles/site.css`
+- Portão (ripas, letreiro, balanço e luz): `app/src/gate.ts`
+- Sequência da rolagem: `app/src/street.ts`
+- Textura da chapa, tirada da foto: `public/portao.webp`

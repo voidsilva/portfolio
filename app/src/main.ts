@@ -1,7 +1,7 @@
 import Lenis from 'lenis';
 import './styles/site.css';
 import type { Project } from './data/content';
-import { createTrace } from './trace';
+import { createStreet } from './street';
 
 const root = document.documentElement;
 const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector(s) as T | null;
@@ -9,44 +9,49 @@ const $$ = <T extends Element = HTMLElement>(s: string, el: ParentNode = documen
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches || localStorage.getItem('sd-fine') === '1';
 
-/* ---------- Entrada: espera a foto e a letra, no máximo 2,5 s ---------- */
-const cut = $<HTMLImageElement>('.hero__cut img')!;
-Promise.race([Promise.all([cut.decode().catch(() => {}), document.fonts.ready]), wait(2500)]).then(() => root.classList.add('go'));
+const projects: Project[] = JSON.parse($('#data-projects')!.textContent!);
 
 /* ---------- Rolagem ---------- */
-const lenis = new Lenis({ duration: 0.9, smoothWheel: true });
-const heroEl = $('.hero')!;
-const trace = createTrace();
-let dirty = true;
-lenis.on('scroll', () => (dirty = true));
+const lenis = new Lenis({ duration: 1, smoothWheel: true });
+const load = async (im: HTMLImageElement) => {
+  await im.decode().catch(() => {});
+  return im;
+};
+const man = $<HTMLImageElement>('.hero__man')!;
+const tex = new Image();
+tex.src = '/portao.webp';
+const street = createStreet(projects.map((p) => p.sign), tex, man);
+
+/* A cena começa quando a foto, a chapa e a letra do letreiro chegam. */
+const sign = document.fonts.load('800 100px "Barlow Condensed"', 'PONTO').catch(() => []);
+Promise.all([load(man), load(tex), Promise.race([sign, wait(2500)])]).then(() => {
+  if (!man.naturalWidth || !tex.naturalWidth) return root.classList.add('go'); // sem imagem: fica o HTML simples
+  root.classList.add('ready');
+  street.measure();
+  root.classList.add('go');
+  street.enter();
+  if (location.hash.length > 1) go(location.hash.slice(1), true);
+});
+
 let sizing = 0;
 const resized = () => {
   clearTimeout(sizing);
-  sizing = window.setTimeout(() => ((dirty = true), trace.measure()), 120);
+  sizing = window.setTimeout(() => root.classList.contains('ready') && street.measure(), 120);
 };
 addEventListener('resize', resized);
 new ResizeObserver(resized).observe(document.body);
 
-function onScroll() {
-  // ele se abaixa atrás da tela conforme a página sobe
-  if (scrollY < heroEl.offsetHeight) cut.style.setProperty('--py', `${(scrollY * 0.45).toFixed(1)}px`);
-}
-
-let px = 0;
-let tx = 0;
 const pv = { x: 0, y: 0, tx: 0, ty: 0, on: false };
 const preview = $('.preview')!;
+const head = $('.head')!;
+const streetEl = $('.street')!;
+const shut = $('.contact__stage')!;
+let solid = false;
 function frame(t: number) {
   lenis.raf(t);
-  if (dirty) {
-    dirty = false;
-    onScroll();
-  }
-  trace.frame(t);
-  if (Math.abs(tx - px) > 0.05) {
-    px += (tx - px) * 0.07;
-    heroEl.style.setProperty('--px', `${px.toFixed(2)}px`);
-  }
+  if (root.classList.contains('ready')) street.frame(t, scrollY, lenis.velocity);
+  const below = scrollY > streetEl.offsetHeight - 60 && !shut.classList.contains('is-coming');
+  if (below !== solid) head.classList.toggle('is-solid', (solid = below));
   if (pv.on) {
     pv.x += (pv.tx - pv.x) * 0.16;
     pv.y += (pv.ty - pv.y) * 0.16;
@@ -56,14 +61,19 @@ function frame(t: number) {
 }
 requestAnimationFrame(frame);
 
+function go(id: string, now = false) {
+  const to = id === 'inicio' ? 0 : id === 'projetos' ? street.stop(0) : id === 'contato' ? street.contactAt() : `#${id}`;
+  lenis.scrollTo(to, now ? { immediate: true } : { duration: 1.8 });
+}
 $$('[data-go]').forEach((a) =>
   a.addEventListener('click', (e) => {
     e.preventDefault();
     const id = a.dataset.go!;
-    lenis.scrollTo(id === 'inicio' ? 0 : `#${id}`, { duration: 1.2 });
+    go(id);
     history.replaceState(null, '', id === 'inicio' ? location.pathname : `#${id}`);
   }),
 );
+$$('[data-shop]').forEach((b) => b.addEventListener('click', () => lenis.scrollTo(street.stop(+b.dataset.shop!), { duration: 1.6 })));
 
 /* ---------- Entradas ao aparecer ---------- */
 const io = new IntersectionObserver(
@@ -79,26 +89,17 @@ $$('[data-in]').forEach((el) => io.observe(el));
 
 /* ---------- Mouse ---------- */
 if (fine) {
-  heroEl.addEventListener('pointermove', (e) => (tx = (e.clientX / innerWidth - 0.5) * -26));
-  heroEl.addEventListener('pointerleave', () => (tx = 0));
+  root.classList.add('fine');
+  // a luz que corre pela chapa acompanha o mouse; clicar no portão faz ele bater
+  addEventListener('pointermove', (e) => street.light(e.clientX, e.clientY), { passive: true });
+  root.addEventListener('pointerleave', street.dark);
   // a lupa: a tela do projeto amplia no ponto em que o mouse está
-  $$('.case__pic').forEach((pic) => {
+  $$('.shop__shot').forEach((pic) => {
     const im = $('img', pic)!;
     pic.addEventListener('pointermove', (e) => {
       const r = pic.getBoundingClientRect();
       im.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
     });
-  });
-  // o preenchimento entra pelo lado de onde o mouse veio
-  $$('.btn, .row').forEach((b) => {
-    const from = (e: PointerEvent) => {
-      const r = b.getBoundingClientRect();
-      b.style.setProperty('--fx', `${e.clientX - r.left}px`);
-      b.style.setProperty('--fy', e.clientY < r.top + r.height / 2 ? 'top' : 'bottom');
-      b.style.setProperty('--fyp', `${e.clientY - r.top}px`);
-    };
-    b.addEventListener('pointerenter', from);
-    b.addEventListener('pointerleave', from);
   });
   const img = $<HTMLImageElement>('img', preview)!;
   $$('.row').forEach((row) => {
@@ -122,27 +123,7 @@ if (fine) {
   });
 }
 
-/* ---------- As telas do topo se revezam ---------- */
-const screen = $('.hero__screen')!;
-const shots = $$<HTMLImageElement>('img', screen);
-const caps = $$('.hero__cap span');
-let shot = 0;
-setInterval(() => {
-  if (document.hidden || scrollY > innerHeight || !root.classList.contains('go')) return;
-  const next = (shot + 1) % shots.length;
-  if (!shots[next].complete || !shots[next].naturalWidth) return;
-  shots.forEach((im, i) => {
-    im.classList.toggle('was-on', i === shot);
-    im.classList.toggle('is-on', i === next);
-  });
-  caps.forEach((c, i) => {
-    c.classList.toggle('was-on', i === shot);
-    c.classList.toggle('is-on', i === next);
-  });
-  shot = next;
-  screen.dataset.open = shots[next].dataset.k;
-}, 3600);
-shots.forEach((im) => (im.loading = 'eager'));
+$('.street__stage')!.addEventListener('click', (e) => !(e.target as Element).closest('a, button') && street.knock());
 
 /* ---------- Demonstração do Ponto Facial ---------- */
 const scan = $('.scan')!;
@@ -161,7 +142,13 @@ async function read() {
     scan.classList.add('s3');
   });
 }
-new IntersectionObserver((es) => es[es.length - 1].isIntersecting && read(), { threshold: 0.8 }).observe(scan);
+const first = $('.shop')!;
+let wasOpen = false;
+new MutationObserver(() => {
+  const now = first.classList.contains('is-open') && first.classList.contains('is-on');
+  if (now && !wasOpen) read();
+  wasOpen = now;
+}).observe(first, { attributes: true, attributeFilter: ['class'] });
 scan.addEventListener('click', read);
 
 /* ---------- Trajetória: o marcador corre até o item ---------- */
@@ -172,7 +159,6 @@ trail.addEventListener('pointerleave', () => trail.style.removeProperty('--at'))
 /* ---------- Copiar e-mail ---------- */
 $$('[data-copy]').forEach((b) =>
   b.addEventListener('click', async () => {
-    const label = $('.copy__t', b)!;
     try {
       await navigator.clipboard.writeText(b.dataset.copy!);
     } catch {
@@ -180,17 +166,15 @@ $$('[data-copy]').forEach((b) =>
       return;
     }
     b.classList.add('is-done');
-    label.textContent = 'E-mail copiado';
+    street.knock();
     await wait(2200);
     b.classList.remove('is-done');
-    label.textContent = 'Copiar e-mail';
   }),
 );
 
 /* ---------- Detalhes do projeto ---------- */
-const projects: Project[] = JSON.parse($('#data-projects')!.textContent!);
 const drawer = $('.drawer')!;
-const behind = $$('main, .head, .contact');
+const behind = $$('main, .head');
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 let back: HTMLElement | null = null;
 let timer = 0;

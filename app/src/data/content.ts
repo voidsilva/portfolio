@@ -9,8 +9,9 @@ export const profile = {
 };
 
 export const hero = {
-  title: 'Eu tiro empresas da planilha.',
-  text: 'Sou o Paulo Silva, desenvolvedor full stack. Faço o sistema que a equipe abre todo dia para trabalhar.',
+  hello: 'Oi, eu sou o Paulo Silva.',
+  title: 'Desenvolvedor full stack',
+  text: 'Faço o sistema que a sua empresa abre todo dia para trabalhar.',
 };
 
 /** Trajetória curta, no fim da página. */
@@ -34,6 +35,8 @@ export interface Project {
   repo?: string;
   demo?: { url: string; label: string };
   image: { src: string; alt: string };
+  /** O que vai pintado no portão, e a cor da tinta. */
+  sign: { name: string; paint: string };
 }
 
 export const projects: Project[] = [
@@ -51,6 +54,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial',
     demo: { url: 'https://curitiba-gestao.vercel.app', label: 'Sistema (requer login)' },
     image: { src: '/pontofacial.webp', alt: 'Visão geral do sistema de ponto facial da Curitiba Empreiteira' },
+    sign: { name: 'Ponto Facial', paint: '#5aa3dc' },
   },
   {
     id: 'belaways',
@@ -66,6 +70,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/voidsilva/Belaways-ERP',
     demo: { url: 'https://belaways-erp.vercel.app', label: 'Ao vivo (requer login)' },
     image: { src: '/belaways.webp', alt: 'Painel central do Belaways Intelligence em modo escuro' },
+    sign: { name: 'Belaways', paint: '#d9708f' },
   },
   {
     id: 'greensmanage',
@@ -81,6 +86,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/voidsilva/greensmanage',
     demo: { url: 'https://greensmanage.vercel.app', label: 'Ao vivo' },
     image: { src: '/greensmanage.webp', alt: 'Painel do GreensManage com banca, ROI e evolução em 30 dias' },
+    sign: { name: 'Greens Manage', paint: '#4fbf86' },
   },
   {
     id: 'puxa',
@@ -96,6 +102,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/voidsilva/Puxe',
     demo: { url: 'https://voidsilva.github.io/Puxe/', label: 'Ao vivo' },
     image: { src: '/puxa.webp', alt: 'Tela inicial do PUXA: cola o link, leva o arquivo' },
+    sign: { name: 'Puxa', paint: '#f0834e' },
   },
 ];
 
@@ -142,13 +149,6 @@ export const more: { name: string; note: string; tags: string[]; url: string; li
     tags: ['HTML'],
     url: 'https://github.com/voidsilva/JogoAlannis.github.io',
   },
-];
-
-/** Como eu trabalho: cada item tem uma pequena demonstração. */
-export const principles: { id: 'lock' | 'test' | 'ship'; title: string; text: string }[] = [
-  { id: 'lock', title: 'Protejo os dados', text: 'Cada pessoa só enxerga o que o perfil dela permite, e a regra fica no próprio banco.' },
-  { id: 'test', title: 'Testo antes', text: 'As partes críticas passam por testes automáticos antes de ir para o ar.' },
-  { id: 'ship', title: 'Entrego no ar', text: 'O sistema chega pronto, num endereço que a equipe consegue abrir.' },
 ];
 
 export const tools =
