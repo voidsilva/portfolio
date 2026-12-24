@@ -37,7 +37,7 @@ export function renderApp() {
     <div class="grid">${projects
       .map(
         (p, i) => `<article class="card${i < 2 ? ' card--main' : ''}" data-in>
-        <button class="card__open" type="button" data-open="${i}" aria-labelledby="p-${p.id}"></button>
+        <button class="card__open" type="button" data-open="${i}" aria-haspopup="dialog" aria-labelledby="p-${p.id}"></button>
         <div class="card__pic"><div class="card__rise"><img src="${p.image.src}" alt="${esc(p.image.alt)}" width="1600" height="1000" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" /></div></div>
         <div class="card__txt"><h3 id="p-${p.id}">${esc(p.name)}</h3><p>${esc(i < 2 ? p.summary : p.kicker)}</p><span class="card__go" aria-hidden="true"><span><b>Ver projeto</b></span>${OUT}</span></div>
       </article>`,

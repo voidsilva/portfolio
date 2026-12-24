@@ -1,4 +1,5 @@
 /* Neutro de propósito: a cor da página vem dos projetos. */
+@font-face { font-family: 'Instrument Sans'; src: url('/instrument-sans.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }
 :root {
   --bg: #ffffff;
   --panel: #f4f4f5;
@@ -15,6 +16,7 @@
 html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 104px; -webkit-text-size-adjust: 100%; }
 body { color: var(--ink); font: 400 17px/1.55 'Instrument Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 img { display: block; width: 100%; height: auto; }
+a, button { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 ul, ol { list-style: none; }
@@ -158,7 +160,7 @@ footer { padding-top: clamp(104px, 17vh, 176px); }
 .top .ico { width: 18px; height: 18px; transition: translate 0.4s var(--spring); }
 
 /* detalhes do projeto */
-.sheet { width: min(820px, 100% - 24px); max-height: min(900px, 100dvh - 24px); margin: auto; padding: clamp(24px, 5vw, 56px); overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 26px; background: var(--bg); color: var(--ink); }
+.sheet { width: min(820px, 100% - 24px); max-height: min(900px, 100dvh - 24px); margin: auto; padding: clamp(24px, 5vw, 56px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; border: 0; border-radius: 26px; background: var(--bg); color: var(--ink); }
 .no-vt .sheet[open] { animation: sheet 0.45s var(--out); }
 .sheet::backdrop { background: rgb(10 10 12 / 0.55); }
 .no-vt .sheet::backdrop { animation: veil 0.3s; }
@@ -214,6 +216,9 @@ footer { padding-top: clamp(104px, 17vh, 176px); }
 }
 .card:has(:focus-visible) .card__go { background: var(--ink); color: var(--bg); }
 
+@media (max-width: 960px) {
+  .about { grid-template-columns: 1fr; }
+}
 @media (max-width: 760px) {
   body { font-size: 16.5px; }
   .head__in { height: 64px; }
@@ -230,7 +235,6 @@ footer { padding-top: clamp(104px, 17vh, 176px); }
   .list a { grid-template-columns: 1fr 20px; gap: 3px 16px; padding: 18px 0; }
   .list__t { grid-area: 2 / 1; }
   .list .loop { grid-area: 1 / 2; }
-  .about { grid-template-columns: 1fr; }
   .path li { grid-template-columns: 1fr; gap: 2px; padding-bottom: 28px; }
   .foot { gap: 18px; font-size: 15px; white-space: nowrap; }
   .contact { border-radius: 22px; }

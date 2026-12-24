@@ -29,7 +29,6 @@ export interface Project {
   id: string;
   name: string;
   kicker: string;
-  year: string;
   summary: string;
   problem: string;
   solution: string;
@@ -44,7 +43,6 @@ export const projects: Project[] = [
     id: 'belaways',
     name: 'Belaways Intelligence',
     kicker: 'Sistema interno de uma empresa de cosméticos',
-    year: '2026',
     summary:
       'Junta num painel só o estoque, os pedidos, a logística e os alertas da Belaways, que antes ficavam em ferramentas separadas.',
     problem: 'A operação dependia de informações espalhadas entre Tray, Tiny e Supabase.',
@@ -59,7 +57,6 @@ export const projects: Project[] = [
     id: 'pontofacial',
     name: 'Ponto Facial',
     kicker: 'Reconhecimento facial para obras',
-    year: '2026',
     summary:
       'A pessoa olha para a câmera e o ponto está batido. Reconhece até cinco rostos de uma vez e confirma por e-mail. Foi o projeto que venceu a feira de tecnologia.',
     problem: 'Saber quem chegou em cada obra, todos os dias, sem folha de papel e sem depender de geolocalização.',
@@ -74,7 +71,6 @@ export const projects: Project[] = [
     id: 'greensmanage',
     name: 'GreensManage',
     kicker: 'Gestão de banca por assinatura',
-    year: '2026',
     summary:
       'Cada pessoa cria a conta, registra as entradas e acompanha saldo, retorno e meta do mês.',
     problem: 'Quem gerencia banca costuma controlar tudo em planilha, sem visão de ROI nem de meta.',
@@ -89,7 +85,6 @@ export const projects: Project[] = [
     id: 'puxa',
     name: 'PUXA',
     kicker: 'Baixar e editar mídia no navegador',
-    year: '2026',
     summary:
       'Cole um link do YouTube, TikTok ou Instagram, corte o trecho que quer e baixe. Funciona sem instalar nada.',
     problem: 'Baixar, cortar e converter um vídeo costuma exigir três programas diferentes.',
@@ -102,47 +97,39 @@ export const projects: Project[] = [
   },
 ];
 
-/** Outros trabalhos (lista com prévia que segue o mouse). */
-export const more: { name: string; note: string; tags: string[]; url: string; live?: string; image?: string }[] = [
+/** Outros trabalhos (lista simples). */
+export const more: { name: string; note: string; url: string; live?: string }[] = [
   {
     name: 'API REST de Tarefas',
     note: 'Zero dependências: TypeScript nativo no Node 22, JWT feito à mão, scrypt, paginação, Docker e CI.',
-    tags: ['TypeScript', 'Node 22', 'Docker'],
     url: 'https://github.com/voidsilva/api-rest-tarefas',
   },
   {
     name: 'Paradoxo',
     note: 'Filosofia em pinturas: um triângulo de Penrose em 3D leva para dois sites sobre Dostoiévski e Montaigne.',
-    tags: ['JavaScript', 'WebGL', 'Shaders'],
     url: 'https://github.com/voidsilva/paradox',
     live: 'https://paradoxxx.vercel.app',
-    image: '/paradox.webp',
   },
   {
     name: 'BuyBrazil10 · Financeiro',
     note: 'Controle de gastos com dashboard, plano de contas, orçamento por categoria e relatórios em PDF.',
-    tags: ['JavaScript', 'Chart.js', 'Supabase'],
     url: 'https://github.com/voidsilva/Projeto-Controle-de-Gastos-Robinson',
     live: 'https://projeto-controle-de-gastos-robinson.vercel.app',
-    image: '/gastos.webp',
   },
   {
     name: 'Revisão Adversarial',
     note: 'Skill para Claude Code em português: uma IA revisa o trabalho de outra, roda os testes e dá o veredito.',
-    tags: ['Claude Code', 'IA'],
     url: 'https://github.com/voidsilva/revisao-adversarial',
   },
   {
     name: 'API Paradox',
     note: 'API pública de frases no espírito de O Idiota que nunca entrega a mesma frase duas vezes.',
-    tags: ['Node.js', 'API'],
     url: 'https://github.com/voidsilva/api-paradox',
     live: 'https://api-paradox-seven.vercel.app',
   },
   {
     name: 'JogoAlannis',
     note: 'Meu primeiro projeto. Vai ficar no GitHub para sempre.',
-    tags: ['HTML'],
     url: 'https://github.com/voidsilva/JogoAlannis.github.io',
   },
 ];
