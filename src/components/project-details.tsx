@@ -15,10 +15,14 @@ export function ProjectDetails({ project: p, heading: H }: { project: Project; h
       <p>{p.solution}</p>
       <H>Tecnologias</H>
       <p>{p.stack.join(', ')}</p>
-      <p className="actions">
-        {p.demo && <ExternalLink className="btn" href={p.demo.url}>{p.demo.label}</ExternalLink>}
-        {p.repo && <ExternalLink className="btn btn--soft" href={p.repo}>Ver código</ExternalLink>}
-      </p>
+      {p.private ? (
+        <p className="private">Projeto privado: o código e o acesso não são públicos.</p>
+      ) : (
+        <p className="actions">
+          {p.demo && <ExternalLink className="btn" href={p.demo.url}>{p.demo.label}</ExternalLink>}
+          {p.repo && <ExternalLink className="btn btn--soft" href={p.repo}>Ver código</ExternalLink>}
+        </p>
+      )}
     </div>
   );
 }

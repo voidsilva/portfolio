@@ -46,8 +46,7 @@ export const projects: Project[] = [
     solution:
       'Um painel que conversa com essas ferramentas sem substituí-las, com quatro papéis de acesso, validação com Zod, Supabase Realtime e logs que escondem tokens e segredos.',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Express', 'Zod', 'Supabase', 'PostgreSQL'],
-    repo: 'https://github.com/voidsilva/Belaways-ERP',
-    demo: { url: 'https://belaways-erp.vercel.app', label: 'Ao vivo (requer login)' },
+    private: true,
     image: { src: belaways, alt: 'Painel central do Belaways Intelligence em modo escuro' },
   },
   {
@@ -60,8 +59,7 @@ export const projects: Project[] = [
     solution:
       'O reconhecimento roda com InsightFace/ArcFace num container separado e identifica até cinco rostos por leitura. São cinco perfis de acesso, do funcionário ao administrador, e os relatórios saem em PDF, XLSX e CSV.',
     stack: ['React', 'TypeScript', 'Python', 'FastAPI', 'InsightFace', 'ONNX Runtime', 'Supabase', 'Docker'],
-    repo: 'https://github.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial',
-    demo: { url: 'https://curitiba-gestao.vercel.app', label: 'Sistema (requer login)' },
+    private: true,
     image: { src: pontofacial, alt: 'Visão geral do sistema de ponto facial da Curitiba Empreiteira' },
   },
   {

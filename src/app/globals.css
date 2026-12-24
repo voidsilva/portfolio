@@ -185,6 +185,8 @@ main:focus { outline: none; }
 .next b { grid-row: 2; font-weight: 500; font-size: 20px; letter-spacing: -0.015em; }
 .next .ico { grid-area: 1 / 2 / span 2; transition: translate 0.4s var(--out); }
 
+.private { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--soft); }
+
 /* passagem do cartão para a janela */
 .is-print { view-transition-name: print; }
 .vt-sheet .sheet[open] { view-transition-name: sheet; }

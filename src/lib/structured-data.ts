@@ -5,7 +5,7 @@ import { projectPath } from './paths';
 const person = { '@type': 'Person', '@id': `${profile.url}/#paulo`, name: profile.name, jobTitle: profile.role, url: profile.url, sameAs: [profile.github] };
 
 const software = (p: Project) => ({
-  '@type': 'SoftwareSourceCode',
+  '@type': p.repo ? 'SoftwareSourceCode' : 'CreativeWork',
   name: p.name,
   description: p.summary,
   url: `${profile.url}${projectPath(p.id)}`,

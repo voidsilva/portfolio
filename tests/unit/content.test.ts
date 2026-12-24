@@ -11,6 +11,12 @@ describe('conteúdo', () => {
     expect(projects.slice(0, 2).map((p) => p.id)).toEqual(['belaways', 'pontofacial']);
   });
 
+  it('não deixa projeto privado ter link', () => {
+    const [first] = projects;
+    expect(projects.filter((p) => p.private).map((p) => p.id)).toEqual(['belaways', 'pontofacial']);
+    expect(contentSchema.safeParse({ projects: [{ ...first, repo: 'https://exemplo.com' }], more }).success).toBe(false);
+  });
+
   it('recusa ids repetidos, link sem https e texto vazio', () => {
     const [first] = projects;
     expect(contentSchema.safeParse({ projects: [first, first], more }).success).toBe(false);

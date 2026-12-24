@@ -99,6 +99,15 @@ test('janela abre e fecha sem o recurso de transição do navegador', async ({ p
   await expect(page.getByRole('dialog')).toBeHidden();
 });
 
+test('projetos privados não têm link para o código nem para o sistema', async ({ page }) => {
+  for (const id of ['belaways', 'pontofacial']) {
+    await page.goto(`/projetos/${id}`);
+    await expect(page.getByText('Projeto privado')).toBeVisible();
+    await expect(page.locator('main a[target=_blank]')).toHaveCount(0);
+    expect(await page.content()).not.toContain('vercel.app');
+  }
+});
+
 test('tema escolhido continua depois de recarregar', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /tema claro e escuro/ }).click();
