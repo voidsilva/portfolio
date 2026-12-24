@@ -20,16 +20,19 @@ export const hero = {
   text: 'Sou Paulo Silva, desenvolvedor full stack. Cuido da tela, do servidor e do banco de dados.',
 };
 
-export const about =
-  'Ganhei meu primeiro computador aos 11 anos e passava as tardes vendo vídeos de hardware. A curiosidade virou curso, o curso virou projeto, e hoje faço sistemas inteiros, da ideia até o ar.';
+export const about = [
+  'Ganhei meu primeiro computador aos 11 anos e quis entender como tudo funcionava por dentro. Comecei pelo hardware, estudei back-end por dois anos e hoje faço sistemas completos: tela, servidor e banco de dados.',
+  'Fiz sozinho o Ponto Facial, que ficou em primeiro lugar na feira de tecnologia da escola, e o Belaways Intelligence, que junta estoque, pedidos e logística de uma empresa de cosméticos num painel só.',
+  'Ainda estou na escola e gosto muito de fazer isso. Se eu não souber alguma coisa, vou atrás até aprender. Você fala direto comigo, do primeiro papo até o sistema no ar.',
+];
 
 /** Trajetória curta, no fim da página. */
 export const journey: { when: string; title: string; text: string }[] = [
   { when: 'Aos 11 anos', title: 'Primeiro notebook', text: 'Passava as tardes vendo vídeos de hardware.' },
-  { when: 'Antes do ensino médio', title: 'Curso de back-end', text: 'Dois anos de estudo. O certificado está em emissão.' },
+  { when: 'Antes do ensino médio', title: 'Curso de back-end', text: 'Dois anos de estudo. Curso concluído.' },
   { when: '1º ano', title: 'Software na escola', text: 'Ensino médio voltado para a área e primeiro projeto publicado.' },
   { when: '2º ano', title: 'Campeão da feira', text: 'Primeiro lugar em tecnologia com o Ponto Facial.' },
-  { when: 'Agora', title: 'Rumo ao terceirão', text: 'Depois, graduação na área.' },
+  { when: 'Agora', title: 'Terceiro ano do ensino médio', text: 'Depois, graduação na área.' },
 ];
 
 export const projects: Project[] = [

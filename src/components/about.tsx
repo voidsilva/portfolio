@@ -7,7 +7,9 @@ export function About() {
     <section className="wrap sec about" id="sobre" aria-labelledby="sobre-t">
       <Reveal className="about__l">
         <h2 id="sobre-t">Sobre</h2>
-        <p className="about__p">{about}</p>
+        {about.map((text) => (
+          <p key={text} className="about__p">{text}</p>
+        ))}
         <dl className="tools">
           {tools.map(([area, names]) => (
             <div key={area}>
