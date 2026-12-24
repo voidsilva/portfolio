@@ -55,7 +55,7 @@ export function renderApp() {
   <section class="wrap sec about" id="sobre" aria-labelledby="sobre-t">
     <div class="about__l" data-in>
       <h2 id="sobre-t">Sobre</h2>
-      <p class="about__p">${esc(about)}</p>
+      ${about.map((t) => `<p class="about__p">${esc(t)}</p>`).join('')}
       <dl class="tools">${tools.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     </div>
     <ol class="path">${journey.map((j) => `<li data-in><p class="path__w">${esc(j.when)}</p><div><h3>${esc(j.title)}</h3><p>${esc(j.text)}</p></div></li>`).join('')}</ol>
