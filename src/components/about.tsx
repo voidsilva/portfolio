@@ -1,0 +1,23 @@
+import { about, tools } from '@/content/site';
+import { Journey } from './journey';
+import { Reveal } from './reveal';
+
+export function About() {
+  return (
+    <section className="wrap sec about" id="sobre" aria-labelledby="sobre-t">
+      <Reveal className="about__l">
+        <h2 id="sobre-t">Sobre</h2>
+        <p className="about__p">{about}</p>
+        <dl className="tools">
+          {tools.map(([area, names]) => (
+            <div key={area}>
+              <dt>{area}</dt>
+              <dd>{names}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+      <Journey />
+    </section>
+  );
+}
