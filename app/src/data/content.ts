@@ -1,177 +1,148 @@
-// Todo o conteúdo vem dos repositórios públicos de github.com/voidsilva
-// (READMEs, linguagens e código). Nada aqui é métrica ou cliente inventado.
+// Conteúdo do site. Projetos vêm dos repositórios públicos de github.com/voidsilva;
+// a história foi contada pelo próprio Paulo.
 
 export const profile = {
   name: 'Paulo Silva',
   brand: 'SilvaDev',
-  handle: 'voidsilva',
   github: 'https://github.com/voidsilva',
-  bio: 'Desenvolvedor Full Stack · TypeScript, JavaScript & Python · Construindo ERPs, APIs REST e automações',
-  since: 2025,
-  publicRepos: 17,
+  email: 'prs341450@gmail.com',
 };
 
-export type Preview =
-  | { kind: 'image'; src: string; alt: string }
-  | { kind: 'erp' }
-  | { kind: 'terminal' };
+export const hero = {
+  title: 'Sistemas web para empresas que cansaram da planilha.',
+  text: 'Sou Paulo Silva, desenvolvedor full stack. Cuido da tela, do servidor e do banco de dados.',
+};
+
+export const about =
+  'Ganhei meu primeiro computador aos 11 anos e passava as tardes vendo vídeos de hardware. A curiosidade virou curso, o curso virou projeto, e hoje faço sistemas inteiros, da ideia até o ar.';
+
+/** Trajetória curta, no fim da página. */
+export const journey: { when: string; title: string; text: string }[] = [
+  { when: 'Aos 11 anos', title: 'Primeiro notebook', text: 'Passava as tardes vendo vídeos de hardware.' },
+  { when: 'Antes do ensino médio', title: 'Curso de back-end', text: 'Dois anos de estudo. O certificado está em emissão.' },
+  { when: '1º ano', title: 'Software na escola', text: 'Ensino médio voltado para a área e primeiro projeto publicado.' },
+  { when: '2º ano', title: 'Campeão da feira', text: 'Primeiro lugar em tecnologia com o Ponto Facial.' },
+  { when: 'Agora', title: 'Rumo ao terceirão', text: 'Depois, graduação na área.' },
+];
 
 export interface Project {
   id: string;
-  index: string;
   name: string;
   kicker: string;
   summary: string;
   problem: string;
   solution: string;
   stack: string[];
-  repo: string;
+  repo?: string;
   demo?: { url: string; label: string };
-  preview: Preview;
-  layout: 'wide' | 'split' | 'offset' | 'stack' | 'float';
+  image: { src: string; alt: string };
 }
 
 export const projects: Project[] = [
   {
     id: 'belaways',
-    index: '01',
     name: 'Belaways Intelligence',
-    kicker: 'ERP interno · Full stack',
+    kicker: 'Sistema interno de uma empresa de cosméticos',
     summary:
-      'Sistema web interno para a gestão operacional da Belaways Cosméticos. Não é loja nem checkout: é a camada administrativa que reúne indicadores, estoque, pedidos, alertas, auditoria, logística e usuários.',
+      'Junta num painel só o estoque, os pedidos, a logística e os alertas da Belaways, que antes ficavam em ferramentas separadas.',
     problem: 'A operação dependia de informações espalhadas entre Tray, Tiny e Supabase.',
     solution:
-      'Um painel único que conversa com essas ferramentas sem substituí-las, com papéis de acesso (admin, manager, operator, viewer), validação com Zod e logs que escondem tokens e segredos.',
-    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'TanStack Query', 'Express', 'Zod', 'Supabase', 'PostgreSQL'],
+      'Um painel que conversa com essas ferramentas sem substituí-las, com quatro papéis de acesso, validação com Zod, Supabase Realtime e logs que escondem tokens e segredos.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Express', 'Zod', 'Supabase', 'PostgreSQL'],
     repo: 'https://github.com/voidsilva/Belaways-ERP',
-    demo: { url: 'https://belaways-erp.vercel.app', label: 'Demo (requer login)' },
-    preview: { kind: 'image', src: '/belaways.webp', alt: 'Painel Central de operação do Belaways Intelligence em modo escuro' },
-    layout: 'wide',
+    demo: { url: 'https://belaways-erp.vercel.app', label: 'Ao vivo (requer login)' },
+    image: { src: '/belaways.webp', alt: 'Painel central do Belaways Intelligence em modo escuro' },
   },
   {
     id: 'pontofacial',
-    index: '02',
     name: 'Ponto Facial',
-    kicker: 'Reconhecimento facial · Full stack',
+    kicker: 'Reconhecimento facial para obras',
     summary:
-      'Sistema web de controle de presença para as obras da Curitiba Empreiteira, com reconhecimento facial, registro automático de ponto, relatórios, auditoria e confirmação por e-mail.',
-    problem: 'Controlar quem chegou em cada obra, todos os dias, sem papel e sem depender de geolocalização.',
+      'A pessoa olha para a câmera e o ponto está batido. Reconhece até cinco rostos de uma vez e confirma por e-mail. Foi o projeto que venceu a feira de tecnologia.',
+    problem: 'Saber quem chegou em cada obra, todos os dias, sem folha de papel e sem depender de geolocalização.',
     solution:
-      'Reconhecimento facial com InsightFace/ArcFace num container separado, até cinco rostos por leitura, perfis de acesso (RH, gestor de obra, supervisor), relatórios em PDF, XLSX e CSV e auditoria das batidas.',
-    stack: ['React', 'TypeScript', 'Vite', 'Python', 'FastAPI', 'InsightFace', 'ONNX Runtime', 'Supabase', 'PostgreSQL', 'Docker'],
+      'O reconhecimento roda com InsightFace/ArcFace num container separado e identifica até cinco rostos por leitura. São cinco perfis de acesso, do funcionário ao administrador, e os relatórios saem em PDF, XLSX e CSV.',
+    stack: ['React', 'TypeScript', 'Python', 'FastAPI', 'InsightFace', 'ONNX Runtime', 'Supabase', 'Docker'],
     repo: 'https://github.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial',
-    demo: { url: 'https://curitiba-gestao.vercel.app', label: 'Ver sistema (requer login)' },
-    preview: { kind: 'image', src: '/pontofacial.webp', alt: 'Visão geral do sistema de ponto facial da Curitiba Empreiteira' },
-    layout: 'split',
+    demo: { url: 'https://curitiba-gestao.vercel.app', label: 'Sistema (requer login)' },
+    image: { src: '/pontofacial.webp', alt: 'Visão geral do sistema de ponto facial da Curitiba Empreiteira' },
   },
   {
-    id: 'gastos',
-    index: '03',
-    name: 'BuyBrazil10 · ERP Financeiro',
-    kicker: 'Financeiro · Web app',
+    id: 'greensmanage',
+    name: 'GreensManage',
+    kicker: 'Gestão de banca por assinatura',
     summary:
-      'Controle de gastos da BuyBrazil10 com dashboard, lançamentos, plano de contas, orçamento por categoria, relatórios em PDF e exportação CSV.',
-    problem: 'As despesas da empresa precisavam de um lugar único, organizado pelo plano de contas.',
-    solution: 'Um app com login, gráficos com Chart.js, relatórios gerados com jsPDF, dados no Supabase e modo escuro.',
-    stack: ['JavaScript', 'HTML', 'CSS', 'Chart.js', 'jsPDF', 'Supabase'],
-    repo: 'https://github.com/voidsilva/Projeto-Controle-de-Gastos-Robinson',
-    demo: { url: 'https://projeto-controle-de-gastos-robinson.vercel.app', label: 'Ver demo' },
-    preview: { kind: 'image', src: '/gastos.webp', alt: 'Tela de entrada do ERP Financeiro BuyBrazil10' },
-    layout: 'offset',
+      'Cada pessoa cria a conta, registra as entradas e acompanha saldo, retorno e meta do mês.',
+    problem: 'Quem gerencia banca costuma controlar tudo em planilha, sem visão de ROI nem de meta.',
+    solution:
+      'Next.js 16 com Server Actions, Supabase Auth e Row Level Security para cada usuário ver só os próprios dados. Tem modo demo sem backend, tema claro e escuro e testes com Vitest.',
+    stack: ['Next.js', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Zod', 'Vitest'],
+    repo: 'https://github.com/voidsilva/greensmanage',
+    demo: { url: 'https://greensmanage.vercel.app', label: 'Ao vivo' },
+    image: { src: '/greensmanage.webp', alt: 'Painel do GreensManage com banca, ROI e evolução em 30 dias' },
+  },
+  {
+    id: 'puxa',
+    name: 'PUXA',
+    kicker: 'Baixar e editar mídia no navegador',
+    summary:
+      'Cole um link do YouTube, TikTok ou Instagram, corte o trecho que quer e baixe. Funciona sem instalar nada.',
+    problem: 'Baixar, cortar e converter um vídeo costuma exigir três programas diferentes.',
+    solution:
+      'O download passa por um servidor cobalt; o resto roda no aparelho de quem usa: editor de áudio com forma de onda, editor de vídeo com 9:16, GIF e gerador de comandos do yt-dlp.',
+    stack: ['JavaScript', 'Web Audio API', 'cobalt', 'Vercel', 'Render'],
+    repo: 'https://github.com/voidsilva/Puxe',
+    demo: { url: 'https://voidsilva.github.io/Puxe/', label: 'Ao vivo' },
+    image: { src: '/puxa.webp', alt: 'Tela inicial do PUXA: cola o link, leva o arquivo' },
   },
 ];
 
-// Projetos com url estão no GitHub; os demais são exemplos de trabalho e aparecem sem link.
-export const archive: { name: string; note: string; tags: string[]; url?: string }[] = [
+/** Outros trabalhos (lista simples). */
+export const more: { name: string; note: string; url: string; live?: string }[] = [
   {
     name: 'API REST de Tarefas',
-    note: 'API com JWT, validação, paginação e testes, em TypeScript nativo no Node 22 e sem dependências.',
-    tags: ['TypeScript', 'Node.js', 'Docker'],
+    note: 'Zero dependências: TypeScript nativo no Node 22, JWT feito à mão, scrypt, paginação, Docker e CI.',
     url: 'https://github.com/voidsilva/api-rest-tarefas',
   },
   {
-    name: 'Agenda Fácil',
-    note: 'Agendamento online para salões e clínicas, com horários livres em tempo real e lembrete automático.',
-    tags: ['React', 'Node.js', 'PostgreSQL'],
+    name: 'Paradoxo',
+    note: 'Filosofia em pinturas: um triângulo de Penrose em 3D leva para dois sites sobre Dostoiévski e Montaigne.',
+    url: 'https://github.com/voidsilva/paradox',
+    live: 'https://paradoxxx.vercel.app',
   },
   {
-    name: 'Estoque Pro',
-    note: 'Controle de estoque com leitura de código de barras, alertas de mínimo e histórico de movimentações.',
-    tags: ['TypeScript', 'Express', 'Supabase'],
+    name: 'BuyBrazil10 · Financeiro',
+    note: 'Controle de gastos com dashboard, plano de contas, orçamento por categoria e relatórios em PDF.',
+    url: 'https://github.com/voidsilva/Projeto-Controle-de-Gastos-Robinson',
+    live: 'https://projeto-controle-de-gastos-robinson.vercel.app',
   },
   {
-    name: 'PDV Web',
-    note: 'Frente de caixa que funciona sem internet e sincroniza as vendas quando a conexão volta.',
-    tags: ['React', 'IndexedDB', 'Node.js'],
+    name: 'Revisão Adversarial',
+    note: 'Skill para Claude Code em português: uma IA revisa o trabalho de outra, roda os testes e dá o veredito.',
+    url: 'https://github.com/voidsilva/revisao-adversarial',
   },
   {
-    name: 'Painel de Vendas',
-    note: 'Dashboard com metas, ranking de produtos e gráficos atualizados a cada pedido.',
-    tags: ['React', 'Chart.js', 'FastAPI'],
+    name: 'API Paradox',
+    note: 'API pública de frases no espírito de O Idiota que nunca entrega a mesma frase duas vezes.',
+    url: 'https://github.com/voidsilva/api-paradox',
+    live: 'https://api-paradox-seven.vercel.app',
   },
   {
-    name: 'Atende Chat',
-    note: 'Chat de atendimento em tempo real com fila, transferência entre atendentes e histórico por cliente.',
-    tags: ['Node.js', 'WebSocket', 'PostgreSQL'],
-  },
-  {
-    name: 'Relatórios em PDF',
-    note: 'Serviço que recebe planilhas e devolve relatórios em PDF com gráficos, pronto para enviar ao cliente.',
-    tags: ['Python', 'FastAPI', 'Docker'],
-  },
-  {
-    name: 'Portal do Cliente',
-    note: 'Área do cliente com pedidos, segunda via de boletos, notas fiscais e abertura de chamados.',
-    tags: ['React', 'TypeScript', 'Supabase'],
+    name: 'JogoAlannis',
+    note: 'Meu primeiro projeto. Vai ficar no GitHub para sempre.',
+    url: 'https://github.com/voidsilva/JogoAlannis.github.io',
   },
 ];
 
-// Tecnologias encontradas nos repositórios e onde aparecem.
-export const stack: { name: string; group: 'Linguagem' | 'Front' | 'Back' | 'Dados' | 'Infra'; used: string[] }[] = [
-  { name: 'TypeScript', group: 'Linguagem', used: ['01', '02'] },
-  { name: 'Python', group: 'Linguagem', used: ['02'] },
-  { name: 'JavaScript', group: 'Linguagem', used: ['03'] },
-  { name: 'React', group: 'Front', used: ['01', '02'] },
-  { name: 'Vite', group: 'Front', used: ['01', '02'] },
-  { name: 'Tailwind CSS', group: 'Front', used: ['01'] },
-  { name: 'Chart.js', group: 'Front', used: ['03'] },
-  { name: 'FastAPI', group: 'Back', used: ['02'] },
-  { name: 'Express', group: 'Back', used: ['01'] },
-  { name: 'InsightFace', group: 'Back', used: ['02'] },
-  { name: 'Zod', group: 'Back', used: ['01'] },
-  { name: 'Supabase', group: 'Dados', used: ['01', '02', '03'] },
-  { name: 'PostgreSQL', group: 'Dados', used: ['01', '02'] },
-  { name: 'Docker', group: 'Infra', used: ['02'] },
+export const tools: [string, string][] = [
+  ['Telas', 'TypeScript, React, Next.js'],
+  ['Servidor', 'Node.js, Express, FastAPI'],
+  ['Dados', 'PostgreSQL, Supabase'],
+  ['Publicação', 'Docker, Vercel'],
 ];
 
-// O que eu faço: serviços que aparecem nos repositórios e nos sistemas entregues.
-export const services: { name: string; note: string; tags: string[] }[] = [
-  { name: 'Sistemas internos e ERPs', note: 'Painéis que juntam estoque, pedidos, financeiro e usuários num lugar só.', tags: ['React', 'TypeScript', 'Supabase'] },
-  { name: 'APIs REST', note: 'Autenticação, validação, paginação e testes, com contrato claro para quem consome.', tags: ['Node.js', 'Express', 'FastAPI'] },
-  { name: 'Integrações', note: 'Conecto ferramentas que a empresa já usa, sem obrigar ninguém a trocar de sistema.', tags: ['Tray', 'Tiny', 'Webhooks'] },
-  { name: 'Dashboards e relatórios', note: 'Indicadores, gráficos e exportação em PDF, XLSX e CSV.', tags: ['Chart.js', 'jsPDF', 'SQL'] },
-  { name: 'Controle de acesso', note: 'Papéis e permissões por perfil, com auditoria de quem fez o quê.', tags: ['RBAC', 'Zod', 'Logs'] },
-  { name: 'Visão computacional', note: 'Reconhecimento facial em produção, rodando num serviço separado.', tags: ['Python', 'InsightFace', 'ONNX'] },
-  { name: 'Banco de dados', note: 'Modelagem, políticas de acesso e consultas que aguentam o volume do dia a dia.', tags: ['PostgreSQL', 'Supabase'] },
-  { name: 'Deploy e infraestrutura', note: 'Containers, variáveis de ambiente e publicação contínua.', tags: ['Docker', 'Vercel'] },
-];
-
-// Perguntas frequentes, respondidas com o que está nos projetos.
-export const faq: { q: string; a: string }[] = [
-  { q: 'Quem é o SilvaDev?', a: 'Sou eu, Paulo Silva, desenvolvedor full stack. Cuido do projeto da conversa inicial até o deploy, sem intermediário.' },
-  { q: 'O que você constrói?', a: 'Sistemas web para operações reais: ERPs internos, controle de ponto, financeiro, APIs e integrações entre ferramentas.' },
-  { q: 'Com que tipo de empresa você trabalha?', a: 'Empresas que dependem de planilhas ou de sistemas soltos e querem tudo num painel só, com acesso por perfil.' },
-  { q: 'Qual é a sua stack?', a: 'TypeScript, React e Vite no front. Node, Express e FastAPI no back. PostgreSQL e Supabase nos dados. Docker para rodar em qualquer lugar.' },
-  { q: 'Quanto custa um projeto?', a: 'Depende do escopo. Primeiro entendo o problema e o que já existe, depois mando uma proposta com etapas e prazos.' },
-  { q: 'Como começa?', a: 'Com uma conversa sobre o processo que dói hoje. Não precisa chegar com tudo definido.' },
-];
-
-/** Itens do menu (ordem do site). */
 export const MENU = [
-  { id: 'top', label: 'Início' },
-  { id: 'abordagem', label: 'Abordagem' },
-  { id: 'trabalhos', label: 'Projetos' },
-  { id: 'servicos', label: 'Serviços' },
-  { id: 'faq', label: 'Perguntas' },
+  { id: 'projetos', label: 'Projetos' },
+  { id: 'sobre', label: 'Sobre' },
   { id: 'contato', label: 'Contato' },
 ];

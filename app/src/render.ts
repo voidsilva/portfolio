@@ -1,160 +1,80 @@
 // Monta o HTML do site em tempo de build (vite.config.ts injeta no index.html).
-// O conteúdo chega pronto no HTML: aparece sem esperar JavaScript e o Google lê tudo.
-import { profile, projects, archive, services, faq, type Project } from './data/content';
+// O conteúdo chega pronto: aparece sem esperar JavaScript e o Google lê tudo.
+import { profile, hero, about, journey, projects, more, tools, MENU } from './data/content';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const icon = (d: string, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const OUT = icon('<path d="M6.500 13.500 13.500 6.500M7.500 6.500h6v6"/>', 'ico--out');
+const DOWN = icon('<path d="M10 4.500v11M5.500 11l4.500 4.500 4.500-4.500"/>');
+const UP = icon('<path d="M10 15.500v-11M5.500 9 10 4.500 14.500 9"/>');
+/** Cada palavra sobe de dentro de uma máscara na abertura. */
+const words = (s: string) => s.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
+const MARK = `<svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 18H19a7 7 0 0 0 0 14h8a7 7 0 0 1 0 14H11"/><path d="M36 12h1a20 20 0 0 1 0 40h-1" opacity=".4"/></svg>`;
+const out = 'target="_blank" rel="noopener noreferrer"';
 
-const LOGO = `<svg class="mark" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 18H19a7 7 0 0 0 0 14h8a7 7 0 0 1 0 14H11" stroke="var(--ink)" stroke-width="8"/><path d="M36 12h1a20 20 0 0 1 0 40h-1" stroke="var(--purple)" stroke-width="8"/><circle cx="27" cy="7.5" r="3.4" fill="var(--cyan)"/></svg>`;
-const ARROW = `<svg class="arr" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6"/></svg>`;
-const GH = `<svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>`;
-
-/** Palavra de vidro (desenhada no WebGL); o texto fica para leitores de tela e para o modo sem WebGL. */
-const word = (w: string) => `<p class="stage__word" aria-hidden="true">${w}</p>`;
-const cap = (t: string) => `<div class="sc__cap"><p class="stage__sub" data-glass="pill">${t}</p></div>`;
-
-function caseBlock(p: Project, i: number) {
-  const img = p.preview.kind === 'image' ? p.preview : null;
-  return `<article class="proj"><div class="proj__card" data-glass="sheet">
-    <button type="button" class="case__media" data-open="${i}" aria-label="Ver detalhes de ${esc(p.name)}">
-      <span class="case__tilt" data-glass="img" data-img="${i}">${img ? `<img src="${img.src}" alt="${esc(img.alt)}" width="1600" height="1000" loading="lazy" decoding="async" />` : ''}<span class="case__shine"></span></span>
-    </button>
-    <div class="case__meta">
-      <p class="case__n">${p.index} / 0${projects.length}</p>
-      <p class="case__kicker">${esc(p.kicker)}</p>
-      <h3 class="case__name">${esc(p.name)}</h3>
-      <p class="case__sum">${esc(p.summary)}</p>
-      <ul class="tags">${p.stack.slice(0, 5).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-      <div class="case__links">
-        <button type="button" class="btn btn--solid" data-open="${i}">Ver o case ${ARROW}</button>
-        <a class="link" href="${p.repo}" target="_blank" rel="noopener noreferrer">${GH} Código</a>
-      </div>
-    </div>
-  </div></article>`;
-}
-
-const STEPS = [
-  ['Entendo o que dói', 'Converso com quem usa a planilha todo dia. Antes de escrever código, eu sei de onde vem cada número.'],
-  ['Desenho o sistema', 'Dados, perfis de acesso e telas. Você aprova o desenho antes de qualquer linha.'],
-  ['Construo em partes', 'Etapas curtas e já usáveis. Cada parte entra no ar e recebe o seu retorno.'],
-  ['Coloco no ar e cuido', 'Deploy, migração dos dados antigos e acompanhamento nas primeiras semanas.'],
-];
-
-/*
- * Cada seção é uma cena. Com WebGL, a página fica presa na tela e a rolagem vira um roteiro:
- * cada passagem tem um movimento próprio (mergulho, deslize de lado, onda de vidro, cartas,
- * implosão, gota). Sem WebGL ou no modo sem animações, as mesmas cenas viram uma página comum.
- */
 export function renderApp() {
-  const archiveRows = archive
-    .map((a) => {
-      const inner = `<span class="arc__name">${esc(a.name)}</span><span class="arc__note">${esc(a.note)}</span><span class="arc__tags">${a.tags.map(esc).join(' · ')}</span><span class="arc__go">${a.url ? `Código ${ARROW}` : 'Exemplo'}</span>`;
-      return a.url ? `<li><a class="arc" href="${a.url}" target="_blank" rel="noopener noreferrer">${inner}</a></li>` : `<li><div class="arc arc--idea">${inner}</div></li>`;
-    })
-    .join('');
-
   return `
-<a class="skip" href="#projetos" data-go="projetos">Pular para os projetos</a>
-<canvas class="liquid" aria-hidden="true"></canvas>
-<div class="loader" aria-hidden="true"><span class="loader__n">0</span><span class="loader__t">derretendo o vidro</span></div>
-
-<header class="head" data-glass="head">
-  <a class="brand" href="#inicio" data-go="inicio" aria-label="SilvaDev, voltar ao início">${LOGO}<span>Silva<em>Dev</em></span></a>
-  <nav class="nav" aria-label="Seções">
-    <a href="#projetos" data-go="projetos">Projetos</a>
-    <a href="#servicos" data-go="servicos">Serviços</a>
-    <a href="#contato" data-go="contato">Contato</a>
-  </nav>
-  <button class="tbtn" type="button" data-theme-toggle aria-label="Trocar tema claro ou escuro"><span></span></button>
+<a class="skip" href="#projetos">Pular para os projetos</a>
+<header class="head">
+  <div class="wrap head__in">
+    <a class="brand" href="#inicio" aria-label="${profile.brand}, voltar ao início">${MARK}<span>${profile.brand}</span></a>
+    <nav class="nav" aria-label="Seções">${MENU.map((m) => `<a href="#${m.id}">${esc(m.label)}</a>`).join('')}<i class="glide" aria-hidden="true"></i></nav>
+    <button class="theme" type="button" aria-label="Trocar entre tema claro e escuro">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6.200"/><path d="M10 3.800a6.200 6.200 0 0 1 0 12.400Z" fill="currentColor"/></svg>
+    </button>
+  </div>
 </header>
 
-<main id="inicio" class="stage">
-  <section class="sc sc--hero" aria-labelledby="hero-t">
-    <h1 class="vh" id="hero-t">SilvaDev, Paulo Silva: sistemas sob medida</h1>
-    ${word('SilvaDev')}
-    <p class="hero__who"><b>Paulo Silva</b><span>Desenvolvedor full stack · Brasil</span></p>
-    <div class="hero__foot">
-      <p class="hero__sub">Eu tiro empresas da planilha. ERPs, painéis e integrações sob medida, do banco de dados à tela.</p>
-      <a class="btn btn--solid" href="#projetos" data-go="projetos">Ver projetos ${ARROW}</a>
-    </div>
-    <p class="hero__hint" aria-hidden="true"><span>O mouse é a luz · clique para fazer ondas · role para atravessar o vidro</span></p>
+<main id="inicio">
+  <section class="hero wrap" aria-labelledby="hero-t">
+    <h1 id="hero-t">${words(hero.title)}</h1>
+    <p class="hero__text">${esc(hero.text)}</p>
+    <p class="actions"><a class="btn" href="#projetos">Ver projetos<span class="loop">${DOWN}${DOWN}</span></a><a class="btn btn--soft" href="#contato">Falar comigo</a></p>
   </section>
 
-  <section class="sc sc--about" id="sobre" aria-labelledby="about-t">
-    <div class="sheet sheet--about" data-glass="sheet">
-      <p class="kicker">Como eu trabalho</p>
-      <h2 class="h2" id="about-t">Sistemas que a equipe usa todo dia, sem manual.</h2>
-      <ol class="steps">${STEPS.map((s, i) => `<li class="step"><span class="step__n">0${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol>
-    </div>
+  <section class="wrap work" id="projetos" aria-labelledby="projetos-t">
+    <h2 class="sr" id="projetos-t">Projetos</h2>
+    <div class="grid">${projects
+      .map(
+        (p, i) => `<article class="card${i < 2 ? ' card--main' : ''}" data-in>
+        <button class="card__open" type="button" data-open="${i}" aria-haspopup="dialog" aria-labelledby="p-${p.id}"></button>
+        <div class="card__pic"><div class="card__rise"><img src="${p.image.src}" alt="${esc(p.image.alt)}" width="1600" height="1000" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" /></div></div>
+        <div class="card__txt"><h3 id="p-${p.id}">${esc(p.name)}</h3><p>${esc(i < 2 ? p.summary : p.kicker)}</p><span class="card__go" aria-hidden="true"><span><b>Ver projeto</b></span>${OUT}</span></div>
+      </article>`,
+      )
+      .join('')}</div>
   </section>
 
-  <section class="sc sc--work" id="projetos" aria-labelledby="projetos-t">
-    <h2 class="vh" id="projetos-t">Projetos</h2>
-    ${word('Projetos')}
-    <div class="track">
-      <div class="proj proj--word">${cap('Trabalho real, em produção')}</div>
-      ${projects.map(caseBlock).join('')}
-      <div class="proj"><div class="proj__card proj__card--more" data-glass="sheet">
-        <h3 class="h3">Outros trabalhos</h3>
-        <p class="muted">Com link: código aberto no GitHub. Sem link: exemplos do que eu construo.</p>
-        <ul class="arcs">${archiveRows}</ul>
-      </div></div>
-    </div>
+  <section class="wrap sec" aria-labelledby="mais-t">
+    <h2 id="mais-t" data-in>Outros trabalhos</h2>
+    <ul class="list">${more
+      .map((m) => `<li data-in><a href="${m.live ?? m.url}" ${out}><span class="list__n">${esc(m.name)}</span><span class="list__t">${esc(m.note)}</span><span class="loop loop--out">${OUT}${OUT}</span></a></li>`)
+      .join('')}<li class="glide" aria-hidden="true" role="presentation"></li></ul>
   </section>
 
-  <section class="sc sc--svc" id="servicos" aria-labelledby="servicos-t">
-    <h2 class="vh" id="servicos-t">Serviços</h2>
-    ${word('Serviços')}
-    ${cap('Do banco de dados até a tela')}
-    <ul class="svc">
-      ${services.map((s, i) => `<li class="svc__item" data-glass="card"><span class="svc__n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(s.name)}</h3><p>${esc(s.note)}</p><span class="svc__tags">${s.tags.map(esc).join(' · ')}</span></li>`).join('')}
-    </ul>
-  </section>
-
-  <section class="sc sc--faq" id="faq" aria-labelledby="faq-t">
-    <div class="sheet sheet--faq" data-glass="sheet">
-      <h2 class="h3" id="faq-t">Perguntas que sempre aparecem</h2>
-      <div class="faq__list">${faq.map((f) => `<details class="faq__item" name="faq"><summary><span>${esc(f.q)}</span><i aria-hidden="true"></i></summary><p>${esc(f.a)}</p></details>`).join('')}</div>
+  <section class="wrap sec about" id="sobre" aria-labelledby="sobre-t">
+    <div class="about__l" data-in>
+      <h2 id="sobre-t">Sobre</h2>
+      <p class="about__p">${esc(about)}</p>
+      <dl class="tools">${tools.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     </div>
-  </section>
-
-  <section class="sc sc--cta" id="contato" aria-labelledby="cta-t">
-    ${word('Contato')}
-    <div class="sheet sheet--cta" data-glass="sheet">
-      <h2 class="cta__title" id="cta-t">Qual planilha a gente aposenta primeiro?</h2>
-      <p class="lead">Me conta o processo que mais dá trabalho hoje. Não precisa chegar com tudo definido.</p>
-      <div class="cta__row">
-        <a class="btn btn--solid btn--big" href="${profile.github}" target="_blank" rel="noopener noreferrer">${GH} Falar comigo no GitHub ${ARROW}</a>
-        <button class="copy" type="button" data-copy="${profile.github}"><span class="copy__t">github.com/${profile.handle}</span><span class="copy__s" aria-live="polite">Copiar</span></button>
-      </div>
-      <footer class="foot">
-        <a class="brand" href="#inicio" data-go="inicio">${LOGO}<span>Silva<em>Dev</em></span></a>
-        <span>© 2025–2026 SilvaDev · Paulo Silva</span>
-        <button type="button" class="foot__motion" data-motion>Entrar sem animações</button>
-        <button type="button" data-go="inicio">Voltar ao início ↑</button>
-      </footer>
-    </div>
+    <ol class="path">${journey.map((j) => `<li data-in><p class="path__w">${esc(j.when)}</p><div><h3>${esc(j.title)}</h3><p>${esc(j.text)}</p></div></li>`).join('')}</ol>
   </section>
 </main>
 
-<div class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-t" hidden data-lenis-prevent>
-  <div class="panel__veil" data-close></div>
-  <div class="panel__box"></div>
-</div>
+<footer class="wrap" id="contato">
+  <div class="contact" data-in>
+    <h2>Tem um processo preso na planilha?</h2>
+    <p>Me conta como funciona hoje. Eu respondo por e-mail.</p>
+    <p class="actions"><a class="btn" href="mailto:${profile.email}">${profile.email}</a><button class="btn btn--soft copy" type="button" data-copy="${profile.email}"><span class="copy__a">Copiar e-mail</span><span class="copy__b" aria-hidden="true">${icon('<path pathLength="1" d="m4.500 10.500 3.500 3.500 7.500-8"/>')}Copiado</span></button></p>
+  </div>
+  <p class="foot"><span>© ${new Date().getFullYear()} ${profile.name}</span><a class="under" href="${profile.github}" ${out}>GitHub</a><a class="top" href="#inicio">Voltar ao topo${UP}</a></p>
+</footer>
 
-<div class="curtain" aria-hidden="true">
-  <svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b2fe0"/></linearGradient></defs><path class="curtain__back"/><path class="curtain__front" fill="url(#cg)"/></svg>
-  <svg class="curtain__logo" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M33 18H19a7 7 0 0 0 0 14h8a7 7 0 0 1 0 14H11" stroke="#fff" stroke-width="8"/><path d="M36 12h1a20 20 0 0 1 0 40h-1" stroke="#C9B8FF" stroke-width="8"/><circle cx="27" cy="7.5" r="3.4" fill="#55D6FF"/></svg>
-</div>`;
-}
-
-/** Corpo do painel de detalhes de um projeto (montado no navegador ao abrir). */
-export function renderPanel(i: number) {
-  const p = projects[i];
-  return `<div class="panel__head"><span>${p.index} · ${esc(p.kicker)}</span><button class="panel__close" type="button" data-close>Fechar ✕</button></div>
-  <h3 class="panel__title" id="panel-t">${esc(p.name)}</h3>
-  ${p.preview.kind === 'image' ? `<img class="panel__img" src="${p.preview.src}" alt="${esc(p.preview.alt)}" width="1600" height="1000" />` : ''}
-  <p class="panel__sum">${esc(p.summary)}</p>
-  <dl class="ps"><div><dt>Antes</dt><dd>${esc(p.problem)}</dd></div><div><dt>Depois</dt><dd>${esc(p.solution)}</dd></div></dl>
-  <ul class="tags">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-  <div class="case__links"><a class="btn btn--solid" href="${p.repo}" target="_blank" rel="noopener noreferrer">${GH} Repositório ${ARROW}</a>${p.demo ? `<a class="link" href="${p.demo.url}" target="_blank" rel="noopener noreferrer">${esc(p.demo.label)} ${ARROW}</a>` : ''}</div>`;
+<dialog class="sheet" aria-labelledby="sheet-t">
+  <button class="sheet__x" type="button" aria-label="Fechar">${icon('<path d="m5.500 5.500 9 9M14.500 5.500l-9 9"/>')}</button>
+  <div class="sheet__body"></div>
+</dialog>
+<p class="sr" role="status"></p>
+<script type="application/json" id="data-projects">${JSON.stringify(projects).replace(/</g, '\\u003c')}</script>`;
 }
