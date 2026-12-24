@@ -149,7 +149,7 @@ const write = (i: number) => {
   body.innerHTML = `<h2 id="sheet-t">${esc(p.name)}</h2><p class="sheet__k">${esc(p.summary)}</p>
     <div class="sheet__pic"><img src="${p.image.src}" alt="${esc(p.image.alt)}" width="1600" height="900" /></div>
     <h3>O problema</h3><p>${esc(p.problem)}</p><h3>O que eu fiz</h3><p>${esc(p.solution)}</p><h3>Tecnologias</h3><p>${p.stack.map(esc).join(', ')}</p>
-    <p class="actions">${p.demo ? link(p.demo.url, p.demo.label) : ''}${p.repo ? link(p.repo, 'Ver código', 'btn--soft') : ''}</p>
+    ${p.private ? '<p class="private">Projeto privado: o código e o acesso não são públicos.</p>' : `<p class="actions">${p.demo ? link(p.demo.url, p.demo.label) : ''}${p.repo ? link(p.repo, 'Ver código', 'btn--soft') : ''}</p>`}
     <button class="next" type="button"><span>Próximo projeto</span><b>${esc(next.name)}</b><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11M11 5.500l4.500 4.500-4.500 4.500"/></svg></button>`;
   sheet.scrollTop = 0;
 };
