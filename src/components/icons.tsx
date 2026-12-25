@@ -25,7 +25,7 @@ export const HalfIcon = () => (
 
 export const Mark = () => (
   <svg className="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M33 18H19a7 7 0 0 0 0 14h8a7 7 0 0 1 0 14H11" />
-    <path d="M36 12h1a20 20 0 0 1 0 40h-1" opacity=".4" />
+    <path pathLength={1} d="M33 18H19a7 7 0 0 0 0 14h8a7 7 0 0 1 0 14H11" />
+    <path pathLength={1} d="M36 12h1a20 20 0 0 1 0 40h-1" opacity=".4" />
   </svg>
 );

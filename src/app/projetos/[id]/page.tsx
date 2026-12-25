@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BackIcon, NextIcon } from '@/components/icons';
 import { JsonLd } from '@/components/json-ld';
+import { PageLink } from '@/components/page-link';
 import { ProjectDetails } from '@/components/project-details';
 import { projects } from '@/content/site';
 import { projectPath } from '@/lib/paths';
@@ -43,11 +44,11 @@ export default async function ProjectPage(props: Props) {
       <h1>{p.name}</h1>
       <p className="page__k">{p.summary}</p>
       <ProjectDetails project={p} heading="h2" />
-      <Link className="next" href={projectPath(next.id)}>
+      <PageLink className="next" href={projectPath(next.id)}>
         <span>Próximo projeto</span>
         <b>{next.name}</b>
         <NextIcon />
-      </Link>
+      </PageLink>
     </article>
   );
 }

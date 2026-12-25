@@ -5,6 +5,7 @@ import { Hero } from '@/components/hero';
 import { JsonLd } from '@/components/json-ld';
 import { ProjectShowcase } from '@/components/project-showcase';
 import { Reveal } from '@/components/reveal';
+import { Words } from '@/components/words';
 import { WorkList } from '@/components/work-list';
 import { homeData } from '@/lib/structured-data';
 
@@ -20,7 +21,7 @@ export default function Home() {
         <ProjectShowcase />
       </section>
       <section className="wrap sec" aria-labelledby="mais-t">
-        <Reveal as="h2" id="mais-t">Outros trabalhos</Reveal>
+        <Reveal as="h2" id="mais-t" className="words"><Words text="Outros trabalhos" /></Reveal>
         <WorkList />
       </section>
       <About />

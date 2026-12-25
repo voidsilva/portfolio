@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
+import { RouteSignal } from '@/components/page-link';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { contentSchema } from '@/content/schema';
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <a className="skip" href="#conteudo">Pular para o conteúdo</a>
         <div id="inicio" />
+        <RouteSignal />
         <SiteHeader />
         <main id="conteudo" tabIndex={-1}>{children}</main>
         <footer><SiteFooter /></footer>

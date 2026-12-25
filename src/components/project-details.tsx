@@ -9,12 +9,20 @@ export function ProjectDetails({ project: p, heading: H }: { project: Project; h
         {/* eslint-disable-next-line @next/next/no-img-element -- site estático: a imagem já sai no tamanho e formato certos */}
         <img src={p.image.src.src} alt={p.image.alt} width={p.image.src.width} height={p.image.src.height} />
       </div>
-      <H>O problema</H>
-      <p>{p.problem}</p>
-      <H>O que eu fiz</H>
-      <p>{p.solution}</p>
-      <H>Tecnologias</H>
-      <p>{p.stack.join(', ')}</p>
+      <div className="facts">
+        <div>
+          <H>O problema</H>
+          <p>{p.problem}</p>
+        </div>
+        <div>
+          <H>O que eu fiz</H>
+          <p>{p.solution}</p>
+        </div>
+        <div>
+          <H>Tecnologias</H>
+          <p>{p.stack.join(', ')}</p>
+        </div>
+      </div>
       {p.private ? (
         <p className="private">Projeto privado: o código e o acesso não são públicos.</p>
       ) : (

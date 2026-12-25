@@ -126,6 +126,25 @@ test('menu leva até as seções, também a partir de outra página', async ({ p
   await expect(page.locator('#contato')).toBeInViewport();
 });
 
+test('logo e rodapé voltam ao início com transição', async ({ page }) => {
+  await page.goto('/#contato');
+  await expect(page.locator('#contato')).toBeInViewport();
+  await page.getByRole('link', { name: 'SilvaDev, voltar ao início' }).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await expect(page).toHaveURL('/');
+  await expect(page.locator('html')).not.toHaveClass(/vt-/);
+
+  await page.getByRole('link', { name: 'Voltar ao topo' }).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.locator('html')).not.toHaveClass(/vt-/);
+
+  await page.goto('/projetos/puxa');
+  await page.getByRole('link', { name: 'SilvaDev, voltar ao início' }).click();
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('heading', { level: 1, name: /cansaram da planilha/ })).toBeVisible();
+  await expect(page.locator('html')).not.toHaveClass(/vt-/);
+});
+
 test('copiar e-mail avisa que copiou', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { menu, profile } from '@/content/site';
 import { Mark } from './icons';
+import { PageLink } from './page-link';
 import { ThemeToggle } from './theme-toggle';
 import { useGlide } from './use-glide';
 
@@ -38,10 +39,10 @@ export function SiteHeader() {
   return (
     <header className={down ? 'head is-down' : 'head'}>
       <div className="wrap head__in">
-        <Link className="brand" href="/#inicio" aria-label={`${profile.brand}, voltar ao início`}>
+        <PageLink className="brand" href="/" aria-label={`${profile.brand}, voltar ao início`}>
           <Mark />
           <span>{profile.brand}</span>
-        </Link>
+        </PageLink>
         <nav ref={box} className="nav" aria-label="Seções" {...handlers}>
           {menu.map((m) => (
             <Link key={m.id} href={`/#${m.id}`} aria-current={current === m.id ? 'true' : undefined}>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { BackIcon } from '@/components/icons';
+import { PageLink } from '@/components/page-link';
 import { profile } from '@/content/site';
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <article className="wrap page">
-      <Link className="back" href="/"><BackIcon />Início</Link>
+      <PageLink className="back" href="/"><BackIcon />Início</PageLink>
       <h1>Privacidade</h1>
       <p className="page__k">Este site não usa cookies, não tem anúncios e não rastreia visitas.</p>
       <h2>O que fica no seu aparelho</h2>
