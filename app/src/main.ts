@@ -113,6 +113,33 @@ themeBtn.addEventListener('click', () => {
   vt.finished.finally(() => root.classList.remove('vt-theme'));
 });
 
+/* ---------- Voltar ao início (logo e rodapé): a página desce e a abertura recomeça ---------- */
+const replay = () =>
+  $$<Element>('.w > span, .hero > :not(h1), .mark path').forEach((el) =>
+    el.getAnimations().forEach((a) => {
+      if (!(a instanceof CSSAnimation) || !['word', 'up', 'draw'].includes(a.animationName)) return;
+      a.cancel();
+      a.play();
+    }),
+  );
+$$<HTMLAnchorElement>('a[href="#inicio"]').forEach((a) =>
+  a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!document.startViewTransition) return; // sem suporte: rolagem suave normal
+    e.preventDefault();
+    history.replaceState(history.state, '', location.pathname);
+    if (scrollY < 4) return replay();
+    root.classList.add('vt-top');
+    const vt = document.startViewTransition(() => {
+      scrollTo({ top: 0, behavior: 'instant' });
+      onScroll();
+      replay();
+    });
+    vt.ready.catch(() => {});
+    vt.finished.finally(() => root.classList.remove('vt-top'));
+  }),
+);
+
 /* ---------- Copiar e-mail ---------- */
 const status = $('[role=status]');
 $$('[data-copy]').forEach((b) =>
@@ -148,7 +175,7 @@ const write = (i: number) => {
   const next = projects[(i + 1) % projects.length];
   body.innerHTML = `<h2 id="sheet-t">${esc(p.name)}</h2><p class="sheet__k">${esc(p.summary)}</p>
     <div class="sheet__pic"><img src="${p.image.src}" alt="${esc(p.image.alt)}" width="1600" height="900" /></div>
-    <h3>O problema</h3><p>${esc(p.problem)}</p><h3>O que eu fiz</h3><p>${esc(p.solution)}</p><h3>Tecnologias</h3><p>${p.stack.map(esc).join(', ')}</p>
+    <div class="facts"><div><h3>O problema</h3><p>${esc(p.problem)}</p></div><div><h3>O que eu fiz</h3><p>${esc(p.solution)}</p></div><div><h3>Tecnologias</h3><p>${p.stack.map(esc).join(', ')}</p></div></div>
     ${p.private ? '<p class="private">Projeto privado: o código e o acesso não são públicos.</p>' : `<p class="actions">${p.demo ? link(p.demo.url, p.demo.label) : ''}${p.repo ? link(p.repo, 'Ver código', 'btn--soft') : ''}</p>`}
     <button class="next" type="button"><span>Próximo projeto</span><b>${esc(next.name)}</b><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11M11 5.500l4.500 4.500-4.500 4.500"/></svg></button>`;
   sheet.scrollTop = 0;

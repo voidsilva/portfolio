@@ -9,7 +9,7 @@ const DOWN = icon('<path d="M10 4.500v11M5.500 11l4.500 4.500 4.500-4.500"/>');
 const UP = icon('<path d="M10 15.500v-11M5.500 9 10 4.500 14.500 9"/>');
 /** Cada palavra sobe de dentro de uma máscara na abertura. */
 const words = (s: string) => s.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
-const MARK = `<svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 18H19a7 7 0 0 0 0 14h8a7 7 0 0 1 0 14H11"/><path d="M36 12h1a20 20 0 0 1 0 40h-1" opacity=".4"/></svg>`;
+const MARK = `<svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M33 18H19a7 7 0 0 0 0 14h8a7 7 0 0 1 0 14H11"/><path pathLength="1" d="M36 12h1a20 20 0 0 1 0 40h-1" opacity=".4"/></svg>`;
 const out = 'target="_blank" rel="noopener noreferrer"';
 
 export function renderApp() {
@@ -46,7 +46,7 @@ export function renderApp() {
   </section>
 
   <section class="wrap sec" aria-labelledby="mais-t">
-    <h2 id="mais-t" data-in>Outros trabalhos</h2>
+    <h2 id="mais-t" class="words" data-in>${words('Outros trabalhos')}</h2>
     <ul class="list">${more
       .map((m) => `<li data-in><a href="${m.live ?? m.url}" ${out}><span class="list__n">${esc(m.name)}</span><span class="list__t">${esc(m.note)}</span><span class="loop loop--out">${OUT}${OUT}</span></a></li>`)
       .join('')}<li class="glide" aria-hidden="true" role="presentation"></li></ul>
@@ -54,7 +54,7 @@ export function renderApp() {
 
   <section class="wrap sec about" id="sobre" aria-labelledby="sobre-t">
     <div class="about__l" data-in>
-      <h2 id="sobre-t">Sobre</h2>
+      <h2 id="sobre-t" class="words">${words('Sobre')}</h2>
       ${about.map((t) => `<p class="about__p">${esc(t)}</p>`).join('')}
       <dl class="tools">${tools.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     </div>
@@ -64,7 +64,7 @@ export function renderApp() {
 
 <footer class="wrap" id="contato">
   <div class="contact" data-in>
-    <h2>Tem um processo preso na planilha?</h2>
+    <h2 class="words">${words('Tem um processo preso na planilha?')}</h2>
     <p>Me conta como funciona hoje. Eu respondo por e-mail.</p>
     <p class="actions"><a class="btn" href="mailto:${profile.email}">${profile.email}</a><button class="btn btn--soft copy" type="button" data-copy="${profile.email}"><span class="copy__a">Copiar e-mail</span><span class="copy__b" aria-hidden="true">${icon('<path pathLength="1" d="m4.500 10.500 3.500 3.500 7.500-8"/>')}Copiado</span></button></p>
   </div>
